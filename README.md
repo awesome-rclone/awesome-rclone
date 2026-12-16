@@ -81,6 +81,7 @@
 
 ### Backup Software with Rclone Support
 
+- [Backup Master](https://github.com/InfoPartizan/backup-master) - Desktop app for scheduled copies of servers, site files and databases onto a disk you control. File transfer is an official rclone build.
 - [Kopia](https://github.com/kopia/kopia) - Open-source backup tool for encrypted, deduplicated backups. Supports rclone as transport for additional cloud providers.
 - [restic](https://github.com/restic/restic) - Secure deduplicating backup program. Can use rclone as backend to access many cloud storage services.
 - [HashBackup](http://www.hashbackup.com/) - Efficient multi-threaded command-line backup for Linux/Unix. Can invoke rclone as transport for unsupported storage systems. **`Commercial`**
