@@ -28,6 +28,7 @@
 - [Docker Images](#docker-images)
 - [Forks and Alternate Builds](#forks-and-alternate-builds)
 - [Utilities and Miscellaneous](#utilities-and-miscellaneous)
+- [Guides](#guides)
 
 ---
 
@@ -156,6 +157,10 @@
 - [rclone-config-builder](https://github.com/Lesmiscore/rclone-config-builder) - Library to build rclone config files in JSON/YAML.
 - [@x-cmd-pkg/rclone](https://www.npmjs.com/package/@x-cmd-pkg/rclone) - Rclone binaries repackaged as npm module for easy installation in Node projects.
 - [Scigantic for VS Code](https://marketplace.visualstudio.com/items?itemName=scigantic.scigantic-mount) - VS Code and Cursor extension that mounts public scientific datasets (S3, GCS, Azure Blob, Zenodo, HTTP) as read-only local folders. Runs `rclone nfsmount` on macOS and `rclone mount` on Linux and Windows, and downloads a checksum-pinned rclone if none is on the PATH. Free, MIT licensed, no public source repository.
+
+## Guides
+
+- [rclone crypt: encrypt cloud files before upload](https://www.priviy.com/en/blog/rclone-crypt-encrypt-cloud-2026) - Step-by-step crypt remote setup, the filename encryption modes compared, and why the crypt password in `rclone.conf` is only obscured (recoverable with `rclone reveal`) unless you set a configuration password.
 
 ---
 
