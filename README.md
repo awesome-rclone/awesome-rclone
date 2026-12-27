@@ -78,6 +78,7 @@
 - [dfb (Dated File Backup)](https://github.com/Jwink3101/dfb) - Wrapper implementing reverse-incremental backups with rclone. Preserves older versions by appending dates to filenames.
 - [RCloneBackup](https://github.com/polar147/RCloneBackup) - Cross-platform script for reverse incremental backups with Windows VSS support and email reports.
 - [PyClone](https://github.com/PyCloneOrg/PyClone) - Python automation engine for rclone backup scenarios. Define backup strategy in config file with Telegram notifications.
+- [Restore manifest check](https://robbzzilla.github.io/mailbox-evidence-checker-demo/restore-manifest.html) - Compares two saved `rclone lsjson` inventories in the browser by relative path, file size and shared checksums.
 
 ### Backup Software with Rclone Support
 
