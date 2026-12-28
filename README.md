@@ -40,6 +40,7 @@
 
 ### Desktop
 
+- [DucksDrive](https://github.com/Patopatetico2-lab/ducksdrive) - Open-source (MIT) Linux Qt6/PySide6 system tray GUI for mounting rclone remotes via FUSE3 with simultaneous multi-mount over Unix sockets, live speed graph, asymmetric bandwidth limits, Dolphin/Nautilus/Nemo integration, rclone crypt wizard, and custom Google Drive Client ID setup.
 - [Rclone UI](https://github.com/rclone-ui/rclone-ui) - Cross-platform desktop GUI built with Rust for managing remotes and tasks.
 - [RcloneView](https://rcloneview.com/) - Commercial GUI for Windows/macOS with folder comparison and multi-window remote control. Flutter based and developed in Korea.
 - [REM](https://github.com/liriliri/rem) - Kawaii rclone client. Can be seen as an open source version of RcloneView.
