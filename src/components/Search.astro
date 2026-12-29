@@ -1,0 +1,92 @@
+---
+import Icon from "./Icon.astro";
+---
+<section id="search-results" hidden>
+  <div class="section-head">
+    <h2>Search results</h2>
+    <button id="clear" type="button"><Icon name="close" /> Clear search</button>
+  </div>
+  <p role="status"></p>
+  <ul class="entries" hidden></ul>
+  <template>
+    <li><a class="entry-name"></a><div><p></p><a class="location"></a></div></li>
+  </template>
+</section>
+<script>
+  import Fuse from "fuse.js";
+  import type { searchIndex } from "../lib/site";
+  type Record = typeof searchIndex[number];
+
+  const input = document.querySelector<HTMLInputElement>("#search-input")!;
+  const form = input.form!;
+  const content = document.querySelector<HTMLElement>("#content")!;
+  const results = document.querySelector<HTMLElement>("#search-results")!;
+  const list = results.querySelector("ul")!;
+  const summary = results.querySelector("p")!;
+  const row = results.querySelector("template")!.content.firstElementChild!;
+  let index: Promise<Fuse<Record>> | undefined;
+
+  async function load() {
+    const response = await fetch(form.dataset.index!);
+    if (!response.ok) throw new Error("Missing search index");
+    const records: Record[] = await response.json();
+    return new Fuse(records, {
+      threshold: 0.34, ignoreLocation: true,
+      keys: [
+        { name: "title", weight: 0.45 }, { name: "description", weight: 0.25 },
+        { name: "section", weight: 0.1 }, { name: "subsection", weight: 0.1 },
+        { name: "repository", weight: 0.1 }, { name: "keywords", weight: 0.2 },
+      ],
+    });
+  }
+
+  function result(record: Record) {
+    const element = row.cloneNode(true) as HTMLLIElement;
+    const link = element.querySelector("a")!;
+    link.textContent = record.title;
+    link.href = record.target;
+    element.querySelector("p")!.textContent = record.description;
+    const location = element.querySelector<HTMLAnchorElement>(".location")!;
+    location.textContent = [record.section, record.subsection].filter(Boolean).join(" / ");
+    location.href = record.url;
+    return element;
+  }
+
+  async function search() {
+    const query = input.value.trim();
+    results.hidden = !query;
+    content.hidden = !!query;
+    if (!query) return;
+    if (!index) summary.textContent = "Searching…";
+    try {
+      const fuse = await (index ??= load());
+      if (query !== input.value.trim()) return;
+      const matches = fuse.search(query);
+      summary.textContent = matches.length
+        ? matches.length + (matches.length === 1 ? " result" : " results")
+        : "No matching results. Try another project, tool or guide.";
+      list.replaceChildren(...matches.map(match => result(match.item)));
+      list.hidden = !matches.length;
+    } catch {
+      index = undefined;
+      list.hidden = true;
+      summary.textContent = "Search is unavailable. Clear the search to browse the directory.";
+    }
+  }
+
+  function reset() {
+    input.value = "";
+    search();
+  }
+  form.hidden = false;
+  form.addEventListener("submit", event => { event.preventDefault(); search(); });
+  input.addEventListener("input", search);
+  input.addEventListener("keydown", event => { if (event.key === "Escape") reset(); });
+  results.querySelector("button")!.addEventListener("click", () => { reset(); input.focus(); });
+  window.addEventListener("pageshow", search);
+  // A result may point to a fragment on the page hidden underneath the results.
+  document.addEventListener("click", event => {
+    const link = (event.target as Element).closest("a");
+    if (link?.origin === location.origin && link.pathname === location.pathname && link.hash) reset();
+  });
+</script>

@@ -18,18 +18,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # full history so the build can date pages from the README's last change
           fetch-depth: 0
 
-      - name: Build static site from README
-        run: python3 build.py _site
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-node@v7
         with:
-          path: _site
+          node-version: 24
+          cache: npm
+      - uses: actions/configure-pages@v6
+        id: pages
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run update:projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/cache@v5
+        with:
+          path: .page-dates.json
+          key: sitemap-dates-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sitemap-dates-
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: npm run check:dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
@@ -39,4 +56,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

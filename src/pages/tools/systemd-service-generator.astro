@@ -1,0 +1,177 @@
+---
+import Layout from "../../Layout.astro";
+import Icon from "../../components/Icon.astro";
+import ToolOutput from "../../components/ToolOutput.astro";
+import { systemdGenerator as tool, bandwidthCalculator, filterBuilder, sectionFor, upstream } from "../../lib/site";
+import "../../styles/tools.css";
+---
+<Layout title="Rclone systemd service and timer generator | Awesome Rclone" {...tool} tool={tool} crumbs={[tool]}
+  entity={{ "@type": "WebApplication", name: "Rclone systemd service generator", applicationCategory: "DeveloperApplication", operatingSystem: "Web" }}>
+  <h1>Rclone systemd service generator</h1>
+  <p>Keep a remote mounted or schedule a copy or sync job on Linux. Generate the files locally in your browser.</p>
+  <noscript>Enable JavaScript to generate unit files.</noscript>
+  <div class="tool" id="systemd">
+    <div class="builder-panel">
+      <div class="line">
+        <h2>Service settings</h2>
+        <div class="switch" role="group" aria-label="Rclone operation">
+          <button data-operation="mount" aria-pressed="true">Mount</button>
+          <button data-operation="copy" aria-pressed="false">Copy</button>
+          <button data-operation="sync" aria-pressed="false">Sync</button>
+        </div>
+      </div>
+      <div class="input-grid">
+        <label>Service name<input id="unit-name" value="rclone-drive" autocomplete="off" /></label>
+        <label>Run as<select id="scope">
+          <option value="user">User service</option><option value="system">System service</option>
+        </select></label>
+        <label id="user-field" hidden>Linux account<input id="account" placeholder="alice" autocomplete="off" /></label>
+      </div>
+      <p class="hint" id="scope-help"></p>
+      <div class="input-grid">
+        <label><span id="from-label">Remote</span><input id="from" value="drive:" spellcheck="false" autocomplete="off" /></label>
+        <label><span id="to-label">Mount point</span><input id="to" value="~/Cloud" spellcheck="false" autocomplete="off" /></label>
+      </div>
+      <div id="mount-fields" class="input-grid">
+        <label>VFS cache mode<select id="cache">
+          <option>off</option><option>minimal</option><option selected>writes</option><option>full</option>
+        </select></label>
+        <label class="check-line"><input type="checkbox" id="read-only" /> Read-only mount</label>
+      </div>
+      <div id="transfer-fields" hidden>
+        <div class="input-grid">
+          <label>Schedule<select id="schedule">
+            <option value="manual">Manual</option><option value="hourly">Hourly</option>
+            <option value="daily" selected>Daily</option><option value="weekly">Every Monday</option>
+          </select></label>
+          <label id="time-field">Local time<input id="time" type="time" value="02:00" /></label>
+        </div>
+        <label class="check-line"><input type="checkbox" id="dry-run" checked /> Preview changes only (--dry-run)</label>
+        <p id="transfer-note" class="notice"></p>
+      </div>
+      <details class="advanced">
+        <summary>Paths, filters and bandwidth</summary>
+        <div class="input-grid">
+          <label>Rclone binary<input id="executable" value="/usr/bin/rclone" spellcheck="false" /></label>
+          <label>Config file<input id="config" value="~/.config/rclone/rclone.conf" spellcheck="false" /></label>
+          <label>Filter file (optional)<input id="filter-file" placeholder="~/filters.txt" spellcheck="false" /></label>
+          <label>Bandwidth limit (optional)<input id="limit" placeholder="10M or 5M:off" spellcheck="false" /></label>
+        </div>
+      </details>
+    </div>
+
+    <p id="unit-error" class="notice" role="alert" hidden></p>
+    <div id="unit-output" hidden>
+      <section class="output">
+        <div class="line"><h2 id="service-title"></h2></div>
+        <ToolOutput id="service" label="service file" download />
+      </section>
+      <section id="timer-block" class="output">
+        <div class="line"><h2 id="timer-title"></h2></div>
+        <ToolOutput id="timer" label="timer file" download />
+        <p class="hint">With <code>Persistent=true</code>, systemd catches up on a missed run when the timer starts again.</p>
+      </section>
+      <section class="output">
+        <div class="line"><h2>Install and start</h2></div>
+        <p id="instructions"></p>
+        <ToolOutput id="commands" label="install commands" />
+        <p class="hint" id="after-install"></p>
+      </section>
+    </div>
+  </div>
+  <Fragment slot="sidebar">
+    <section class="panel">
+      <h2>Before you start</h2>
+      <div class="panel-body">
+        <p>Use a remote already configured for the account running the service. Check the paths with <code>command -v rclone</code> and <code>rclone config file</code>.</p>
+        <p>For mounts, install FUSE and choose an empty directory the account can write to.</p>
+        <p>Keep credentials in the rclone config. Unit files can be readable by other users.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Related tools and docs</h2>
+      <ul class="panel-list">
+        <li><a href={filterBuilder.href}>Build a filter file <Icon name="arrow" /></a></li>
+        <li><a href={bandwidthCalculator.href}>Calculate a speed limit <Icon name="arrow" /></a></li>
+        <li><a href={sectionFor("automation-and-scripts").href}>Automation and scripts <Icon name="arrow" /></a></li>
+        <li><a href={upstream + "commands/rclone_mount/"}>Rclone mount <Icon name="outside" /></a></li>
+        <li><a href={upstream + "commands/rclone_sync/"}>Rclone sync <Icon name="outside" /></a></li>
+      </ul>
+    </section>
+  </Fragment>
+</Layout>
+
+<script>
+  import { makeUnits, type Job } from "../../lib/tools/systemd";
+  const get = (id: string) => document.getElementById(id)!;
+  const field = (id: string) => get(id) as HTMLInputElement;
+  const value = (id: string) => field(id).value;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-operation]");
+  let operation: Job["operation"] = "mount";
+
+  function showFile(type: string, name: string, text: string) {
+    const code = get(type);
+    code.textContent = text;
+    code.dataset.filename = name;
+    get(type + "-title").textContent = name;
+    code.closest("[data-tool-output]")!.querySelector("[data-download]")!.textContent = "Download " + name;
+  }
+  function update() {
+    const system = value("scope") === "system", mount = operation === "mount";
+    const schedule = value("schedule") as Job["schedule"];
+    const dryRun = field("dry-run").checked;
+    get("mount-fields").hidden = !mount;
+    get("transfer-fields").hidden = mount;
+    get("user-field").hidden = !system;
+    get("time-field").hidden = !["daily", "weekly"].includes(schedule);
+    get("from-label").textContent = mount ? "Remote" : "Source";
+    get("to-label").textContent = mount ? "Mount point" : "Destination";
+    get("scope-help").textContent = system
+      ? "Runs under the specified account. ~/ expands to /home/account/. Use absolute paths for a different home directory."
+      : "Runs under your user manager, usually started at login. Use ~/ for paths in your home directory.";
+    const note = get("transfer-note");
+    note.className = operation === "sync" || !dryRun ? "notice" : "hint";
+    note.textContent = (operation === "sync" ? "Sync can delete files that exist only at the destination. " : "") +
+      (dryRun ? "Dry run is on. The job logs planned changes without writing files." : "This job will make real changes.");
+    try {
+      const result = makeUnits({
+        operation, system, user: value("account"), name: value("unit-name"), binary: value("executable"),
+        config: value("config"), source: value("from"), destination: value("to"),
+        cache: value("cache") as Job["cache"], readOnly: field("read-only").checked, dryRun,
+        schedule, time: value("time"), filter: value("filter-file"), limit: value("limit"),
+      });
+      showFile("service", result.serviceName, result.service);
+      get("timer-block").hidden = !result.timer;
+      if (result.timer) showFile("timer", result.timerName, result.timer);
+      get("commands").textContent = result.commands;
+      get("instructions").textContent = (result.timer ? "Download both files" : "Download the service file") +
+        " and review the paths. Run these commands from the download directory.";
+      get("after-install").textContent = mount ? "The service runs rclone in the foreground. Stopping the unit unmounts the remote."
+        : (result.timer ? "The timer starts the service on schedule. " : "") +
+          (dryRun ? "Review the logs before turning off dry run and installing the revised file." : "Check the journal for transfer results.");
+      get("unit-output").hidden = false;
+      get("unit-error").hidden = true;
+    } catch (error) {
+      get("unit-output").hidden = true;
+      get("unit-error").textContent = (error as Error).message;
+      get("unit-error").hidden = false;
+    }
+  }
+
+  const paths = { mount: ["drive:", "~/Cloud"], transfer: ["~/Documents", "drive:Documents"] };
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const next = button.dataset.operation as Job["operation"];
+    if (operation === next) return;
+    paths[operation === "mount" ? "mount" : "transfer"] = [value("from"), value("to")];
+    if (value("unit-name") === "rclone-" + (operation === "mount" ? "drive" : operation)) {
+      field("unit-name").value = "rclone-" + (next === "mount" ? "drive" : next);
+    }
+    operation = next;
+    [field("from").value, field("to").value] = paths[next === "mount" ? "mount" : "transfer"];
+    field("dry-run").checked = true;
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    update();
+  }));
+  get("systemd").addEventListener("input", update);
+  update();
+</script>

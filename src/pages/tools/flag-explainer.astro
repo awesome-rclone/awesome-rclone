@@ -1,0 +1,130 @@
+---
+import Layout from "../../Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { flagExplainer as tool, filterBuilder, bandwidthCalculator, systemdGenerator, upstream } from "../../lib/site";
+import "../../styles/tools.css";
+
+const examples = [
+  ["Copy photos", `rclone copy "./My Photos" drive:Photos --include "*.jpg" --transfers 8 -P -n`],
+  ["Sync", `rclone sync ./projects backup:projects --exclude ".git/**" --checksum --dry-run -vv`],
+  ["Mount", "rclone mount drive: ~/Drive --vfs-cache-mode full --dir-cache-time 1h --read-only"],
+];
+---
+<Layout title="Rclone flag explainer | Awesome Rclone" {...tool} tool={tool} crumbs={[tool]}
+  entity={{ "@type": "WebApplication", name: "Rclone flag explainer", applicationCategory: "DeveloperApplication", operatingSystem: "Web" }}>
+  <h1>Rclone flag explainer</h1>
+  <p>Paste a command to see what each flag does. Everything stays in your browser and nothing runs.</p>
+  <noscript>Enable JavaScript to explain a command in this browser.</noscript>
+  <div class="tool" id="explainer">
+    <div class="line">
+      <label for="command" class="field-title">Rclone command</label>
+      <button class="link-button" id="reset-command"><Icon name="close" /> Clear</button>
+    </div>
+    <textarea id="command" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder="rclone copy source remote:folder --progress">{examples[0][1]}</textarea>
+    <div class="examples">
+      <span>Examples</span>
+      {examples.map(([name, value]) => <button data-example={value}>{name}</button>)}
+    </div>
+    <div id="command-summary" class="command-summary" hidden>
+      <a id="command-link"></a>
+      <span></span>
+    </div>
+    <div id="notices"></div>
+    <h2 id="flag-count" aria-live="polite">Flags</h2>
+    <p id="flag-hint" hidden></p>
+    <ul class="entries" id="flag-list"></ul>
+    <template id="flag-template">
+      <li>
+        <div class="option"><code></code><span></span></div>
+        <div><p></p><p class="problem"></p></div>
+      </li>
+    </template>
+  </div>
+
+  <Fragment slot="sidebar">
+    <section class="panel">
+      <h2>Reading a command</h2>
+      <div class="panel-body">
+        <p><code>-P</code> is short for <code>--progress</code>.</p>
+        <p><code>-vv</code> repeats the verbose flag for debug output.</p>
+        <p><code>--transfers=8</code> and <code>--transfers 8</code> set the same value.</p>
+        <p>Use quotes around paths with spaces. A standalone <code>--</code> ends flag parsing.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Related tools and docs</h2>
+      <ul class="panel-list">
+        <li><a href={filterBuilder.href}>Build file filters <Icon name="arrow" /></a></li>
+        <li><a href={bandwidthCalculator.href}>Calculate a bandwidth limit <Icon name="arrow" /></a></li>
+        <li><a href={systemdGenerator.href}>Generate a systemd unit <Icon name="arrow" /></a></li>
+        <li><a href={upstream + "flags/"}>Global flags <Icon name="outside" /></a></li>
+        <li><a href={upstream + "commands/"}>Command reference <Icon name="outside" /></a></li>
+      </ul>
+    </section>
+  </Fragment>
+</Layout>
+
+<script>
+  import { displayFlag, explain } from "../../lib/tools/explain";
+
+  const input = document.querySelector<HTMLTextAreaElement>("#command")!;
+  const summary = document.querySelector<HTMLElement>("#command-summary")!;
+  const link = document.querySelector<HTMLAnchorElement>("#command-link")!;
+  const notices = document.querySelector<HTMLElement>("#notices")!;
+  const count = document.querySelector<HTMLElement>("#flag-count")!;
+  const hint = document.querySelector<HTMLElement>("#flag-hint")!;
+  const list = document.querySelector<HTMLElement>("#flag-list")!;
+  const template = document.querySelector<HTMLTemplateElement>("#flag-template")!;
+  let example = true;
+  function render() {
+    const { command, description, flags, notices: messages } = explain(input.value);
+    summary.hidden = !command;
+    if (command) {
+      link.href = command.startsWith("help") ? "https://rclone.org/flags/"
+        : "https://rclone.org/commands/rclone_" + command.replaceAll(" ", "_") + "/";
+      link.textContent = "rclone " + command;
+      summary.querySelector("span")!.textContent = description;
+    }
+    notices.replaceChildren(...messages.map(text => {
+      const item = document.createElement("p");
+      item.className = "notice";
+      item.textContent = text;
+      return item;
+    }));
+    count.textContent = flags.length ? `${flags.length} flag${flags.length === 1 ? "" : "s"}` : "Flags";
+    list.hidden = !flags.length;
+    hint.hidden = !!flags.length;
+    hint.textContent = input.value.trim() ? "No flags found. Try adding --progress or --dry-run." : "Paste a command above or choose an example.";
+    list.replaceChildren(...flags.map(item => {
+      const { flag, name, help, problem } = item;
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      row.querySelector("code")!.textContent = displayFlag(item);
+      const canonical = row.querySelector("span")!;
+      canonical.hidden = !name || flag === "--" + name;
+      canonical.textContent = "--" + name;
+      row.querySelector("p")!.textContent = help;
+      const error = row.querySelector<HTMLElement>(".problem")!;
+      error.hidden = !problem;
+      error.textContent = problem ?? "";
+      return row;
+    }));
+  }
+  function load(value: string) {
+    example = !!value;
+    input.value = value;
+    render();
+    input.focus();
+    input.select();
+  }
+  input.addEventListener("input", () => { example = false; render(); });
+  input.addEventListener("focus", () => { if (example) input.select(); });
+  // WebKit can collapse the initial selection when the user clicks into the example.
+  input.addEventListener("paste", () => {
+    if (example && input.selectionStart === input.selectionEnd) input.select();
+  });
+  document.querySelector("#reset-command")!.addEventListener("click", () => load(""));
+  document.querySelectorAll<HTMLButtonElement>("[data-example]").forEach(button =>
+    button.addEventListener("click", () => load(button.dataset.example!)));
+  render();
+</script>

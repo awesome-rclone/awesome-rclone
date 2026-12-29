@@ -1,0 +1,1396 @@
+{
+  "rclone/rclone": {
+    "stars": 62020,
+    "updated": "2026-12-26",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v1.76.1",
+      "url": "https://github.com/rclone/rclone/releases/tag/v1.76.1",
+      "date": "2026-12-09"
+    }
+  },
+  "Patopatetico2-lab/ducksdrive": {
+    "stars": 7,
+    "updated": "2026-12-28",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v1.1.5",
+      "url": "https://github.com/Patopatetico2-lab/ducksdrive/releases/tag/v1.1.5",
+      "date": "2026-12-26"
+    }
+  },
+  "rclone/rclone-ui": {
+    "stars": 2642,
+    "updated": "2026-12-26",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v4.0.0",
+      "url": "https://github.com/rclone/rclone-ui/releases/tag/v4.0.0",
+      "date": "2026-12-10"
+    }
+  },
+  "liriliri/rem": {
+    "stars": 665,
+    "updated": "2026-11-16",
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "release": {
+      "name": "v1.5.0",
+      "url": "https://github.com/liriliri/rem/releases/tag/v1.5.0",
+      "date": "2026-10-08"
+    }
+  },
+  "Zarestia-Dev/rclone-manager": {
+    "stars": 1283,
+    "updated": "2026-12-28",
+    "license": "GPL-3.0",
+    "language": "TypeScript",
+    "release": {
+      "name": "v0.3.9",
+      "url": "https://github.com/Zarestia-Dev/rclone-manager/releases/tag/v0.3.9",
+      "date": "2026-12-21"
+    }
+  },
+  "pieterdd/RcloneShuttle": {
+    "stars": 158,
+    "updated": "2026-06-27",
+    "license": "GPL-3.0",
+    "language": "Rust",
+    "release": null
+  },
+  "Communist02/RcloneNavigator": {
+    "stars": 8,
+    "updated": "2026-10-25",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v1.2.0",
+      "url": "https://github.com/Communist02/RcloneNavigator/releases/tag/v1.2.0",
+      "date": "2026-10-25"
+    }
+  },
+  "rclone/rclone-web": {
+    "stars": 75,
+    "updated": "2026-12-28",
+    "license": "MIT",
+    "language": "TypeScript",
+    "release": {
+      "name": "1.2.4",
+      "url": "https://github.com/rclone/rclone-web/releases/tag/1.2.4",
+      "date": "2026-12-26"
+    }
+  },
+  "FredHutch/motuz": {
+    "stars": 115,
+    "updated": "2026-01-13",
+    "license": "MIT",
+    "language": "JavaScript",
+    "release": {
+      "name": "0.2.0",
+      "url": "https://github.com/FredHutch/motuz/releases/tag/0.2.0",
+      "date": "2020-04-16"
+    }
+  },
+  "x0b/rcx": {
+    "stars": 2084,
+    "updated": "2023-11-26",
+    "license": "GPL-3.0",
+    "language": "Java",
+    "release": {
+      "name": "v1.12.2",
+      "url": "https://github.com/x0b/rcx/releases/tag/v1.12.2",
+      "date": "2021-07-15"
+    }
+  },
+  "newhinton/Round-Sync": {
+    "stars": 2487,
+    "updated": "2025-11-16",
+    "license": "GPL-3.0",
+    "language": "Java",
+    "release": {
+      "name": "v2.5.6",
+      "url": "https://github.com/newhinton/Round-Sync/releases/tag/v2.5.6",
+      "date": "2024-09-10"
+    }
+  },
+  "SyscallBrain/ratclone": {
+    "stars": 44,
+    "updated": "2026-12-28",
+    "license": "MIT",
+    "language": "Rust",
+    "release": {
+      "name": "v0.1.2",
+      "url": "https://github.com/SyscallBrain/ratclone/releases/tag/v0.1.2",
+      "date": "2026-12-01"
+    }
+  },
+  "ConorWilliams/rsinc": {
+    "stars": 56,
+    "updated": "2020-08-11",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "Jwink3101/syncrclone": {
+    "stars": 171,
+    "updated": "2023-11-17",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "DavideRossi/upback": {
+    "stars": 30,
+    "updated": "2022-01-19",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "l3uddz/cloudplow": {
+    "stars": 354,
+    "updated": "2026-06-11",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": null
+  },
+  "Jwink3101/dfb": {
+    "stars": 16,
+    "updated": "2026-10-29",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "geerlingguy/my-backup-plan": {
+    "stars": 997,
+    "updated": "2026-12-07",
+    "license": null,
+    "language": "Shell",
+    "release": null
+  },
+  "PyCloneOrg/PyClone": {
+    "stars": 25,
+    "updated": "2025-07-08",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "3.1.1",
+      "url": "https://github.com/PyCloneOrg/PyClone/releases/tag/3.1.1",
+      "date": "2025-07-07"
+    }
+  },
+  "Gunther-Schulz/rclone-bisync-manager": {
+    "stars": 20,
+    "updated": "2026-12-27",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "wolfv6/rclone_jobber": {
+    "stars": 273,
+    "updated": "2020-08-24",
+    "license": null,
+    "language": "Shell",
+    "release": null
+  },
+  "polar147/RCloneBackup": {
+    "stars": 13,
+    "updated": "2026-08-15",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": null
+  },
+  "teddysun/across": {
+    "stars": 5374,
+    "updated": "2026-04-04",
+    "license": "Apache-2.0",
+    "language": "Shell",
+    "release": null
+  },
+  "schnatterer/termux-scripts": {
+    "stars": 162,
+    "updated": "2025-09-13",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "Altinity/clickhouse-backup": {
+    "stars": 1659,
+    "updated": "2026-12-28",
+    "license": "Other",
+    "language": "Go",
+    "release": {
+      "name": "v2.8.5",
+      "url": "https://github.com/Altinity/clickhouse-backup/releases/tag/v2.8.5",
+      "date": "2026-12-18"
+    }
+  },
+  "trace-cortex/cortex-app": {
+    "stars": 849,
+    "updated": "2026-11-07",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v0.2.0-23",
+      "url": "https://github.com/trace-cortex/cortex-app/releases/tag/v0.2.0-23",
+      "date": "2026-07-10"
+    }
+  },
+  "notactuallytreyanastasio/deciduous": {
+    "stars": 173,
+    "updated": "2026-12-04",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "release": {
+      "name": "v1.2.0",
+      "url": "https://github.com/notactuallytreyanastasio/deciduous/releases/tag/v1.2.0",
+      "date": "2026-12-04"
+    }
+  },
+  "crmne/kamal-backup": {
+    "stars": 174,
+    "updated": "2026-12-27",
+    "license": "MIT",
+    "language": "Ruby",
+    "release": {
+      "name": "v1.1.2",
+      "url": "https://github.com/crmne/kamal-backup/releases/tag/v1.1.2",
+      "date": "2026-12-06"
+    }
+  },
+  "mataroablog/mataroa": {
+    "stars": 378,
+    "updated": "2026-12-23",
+    "license": "AGPL-3.0",
+    "language": "Python",
+    "release": {
+      "name": "v1.5",
+      "url": "https://github.com/mataroablog/mataroa/releases/tag/v1.5",
+      "date": "2026-01-03"
+    }
+  },
+  "maxisam/mgob": {
+    "stars": 203,
+    "updated": "2025-11-19",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "2.0.28",
+      "url": "https://github.com/maxisam/mgob/releases/tag/2.0.28",
+      "date": "2025-02-11"
+    }
+  },
+  "conor-is-my-name/n8n-autoscaling": {
+    "stars": 740,
+    "updated": "2026-08-28",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "2.2.0",
+      "url": "https://github.com/conor-is-my-name/n8n-autoscaling/releases/tag/2.2.0",
+      "date": "2026-08-28"
+    }
+  },
+  "tis24dev/proxsave": {
+    "stars": 605,
+    "updated": "2026-12-21",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v0.47.4",
+      "url": "https://github.com/tis24dev/proxsave/releases/tag/v0.47.4",
+      "date": "2026-12-21"
+    }
+  },
+  "littlebizzy/slickstack": {
+    "stars": 702,
+    "updated": "2026-12-05",
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "release": null
+  },
+  "jjlin/vaultwarden-backup": {
+    "stars": 113,
+    "updated": "2025-12-28",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "ttionya/vaultwarden-backup": {
+    "stars": 1942,
+    "updated": "2026-12-15",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "v1.27.4",
+      "url": "https://github.com/ttionya/vaultwarden-backup/releases/tag/v1.27.4",
+      "date": "2026-12-15"
+    }
+  },
+  "InfoPartizan/backup-master": {
+    "stars": 0,
+    "updated": "2026-12-01",
+    "license": "MIT",
+    "language": "TypeScript",
+    "release": {
+      "name": "v1.2.0",
+      "url": "https://github.com/InfoPartizan/backup-master/releases/tag/v1.2.0",
+      "date": "2026-12-01"
+    }
+  },
+  "borgbackup/borg": {
+    "stars": 14178,
+    "updated": "2026-12-28",
+    "license": "Other",
+    "language": "Python",
+    "release": {
+      "name": "1.4.5",
+      "url": "https://github.com/borgbackup/borg/releases/tag/1.4.5",
+      "date": "2026-07-18"
+    }
+  },
+  "gitlab/duplicity/duplicity": {
+    "stars": 288,
+    "updated": "2026-12-28",
+    "license": "GNU General Public License v2.0 or later",
+    "language": "Python",
+    "release": {
+      "name": "rel.3.2.2",
+      "url": "https://gitlab.com/duplicity/duplicity/-/releases/rel.3.2.2",
+      "date": "2026-10-14"
+    }
+  },
+  "kopia/kopia": {
+    "stars": 15222,
+    "updated": "2026-12-29",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.23.1",
+      "url": "https://github.com/kopia/kopia/releases/tag/v0.23.1",
+      "date": "2026-06-16"
+    }
+  },
+  "PlakarKorp/plakar": {
+    "stars": 2514,
+    "updated": "2026-12-29",
+    "license": "ISC",
+    "language": "Go",
+    "release": {
+      "name": "v1.1.8",
+      "url": "https://github.com/PlakarKorp/plakar/releases/tag/v1.1.8",
+      "date": "2026-10-20"
+    }
+  },
+  "vifreefly/rcloner": {
+    "stars": 9,
+    "updated": "2021-02-24",
+    "license": "MIT",
+    "language": "Ruby",
+    "release": null
+  },
+  "restic/restic": {
+    "stars": 38321,
+    "updated": "2026-12-27",
+    "license": "BSD-2-Clause",
+    "language": "Go",
+    "release": {
+      "name": "v0.20.0",
+      "url": "https://github.com/restic/restic/releases/tag/v0.20.0",
+      "date": "2026-11-19"
+    }
+  },
+  "rustic-rs/rustic": {
+    "stars": 3575,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "release": {
+      "name": "v0.12.0",
+      "url": "https://github.com/rustic-rs/rustic/releases/tag/v0.12.0",
+      "date": "2026-11-17"
+    }
+  },
+  "FWeinb/rclone-js": {
+    "stars": 80,
+    "updated": "2023-12-21",
+    "license": null,
+    "language": "JavaScript",
+    "release": {
+      "name": "v1.4.0",
+      "url": "https://github.com/FWeinb/rclone-js/releases/tag/v1.4.0",
+      "date": "2020-04-16"
+    }
+  },
+  "rclone-ui/rclone-sdk": {
+    "stars": 74,
+    "updated": "2026-11-11",
+    "license": "MIT",
+    "language": "Rust",
+    "release": null
+  },
+  "gitlab/ltgiv/pyclone": {
+    "stars": 1,
+    "updated": "2020-10-10",
+    "license": "MIT License",
+    "language": "Python",
+    "release": null
+  },
+  "Johannes11833/rclone_python": {
+    "stars": 237,
+    "updated": "2026-12-28",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v0.1.28",
+      "url": "https://github.com/Johannes11833/rclone_python/releases/tag/v0.1.28",
+      "date": "2026-12-25"
+    }
+  },
+  "verseles/flyclone": {
+    "stars": 13,
+    "updated": "2026-07-09",
+    "license": "Other",
+    "language": "PHP",
+    "release": {
+      "name": "v5.0.1",
+      "url": "https://github.com/verseles/flyclone/releases/tag/v5.0.1",
+      "date": "2026-06-29"
+    }
+  },
+  "FilenCloudDienste/filen-rs": {
+    "stars": 112,
+    "updated": "2026-12-24",
+    "license": "AGPL-3.0",
+    "language": "Rust",
+    "release": null
+  },
+  "fastschema/fastschema": {
+    "stars": 575,
+    "updated": "2026-12-27",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v0.19.0",
+      "url": "https://github.com/fastschema/fastschema/releases/tag/v0.19.0",
+      "date": "2026-12-27"
+    }
+  },
+  "P3TERX/aria2.conf": {
+    "stars": 3411,
+    "updated": "2024-02-28",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "NiNiyas/autoscan": {
+    "stars": 107,
+    "updated": "2026-10-05",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": null
+  },
+  "jenslys/autovod": {
+    "stars": 132,
+    "updated": "2025-09-13",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "v.2.4.0",
+      "url": "https://github.com/jenslys/autovod/releases/tag/v.2.4.0",
+      "date": "2024-07-16"
+    }
+  },
+  "basicmachines-co/basic-memory": {
+    "stars": 5137,
+    "updated": "2026-12-28",
+    "license": "AGPL-3.0",
+    "language": "Python",
+    "release": {
+      "name": "v1.1.0",
+      "url": "https://github.com/basicmachines-co/basic-memory/releases/tag/v1.1.0",
+      "date": "2026-12-06"
+    }
+  },
+  "langren1353/GM_script": {
+    "stars": 6062,
+    "updated": "2026-12-01",
+    "license": "MIT",
+    "language": "JavaScript",
+    "release": null
+  },
+  "rash-sh/rash": {
+    "stars": 260,
+    "updated": "2026-12-28",
+    "license": "GPL-3.0",
+    "language": "Rust",
+    "release": {
+      "name": "v3.1.2",
+      "url": "https://github.com/rash-sh/rash/releases/tag/v3.1.2",
+      "date": "2026-12-13"
+    }
+  },
+  "pageauc/rclone4pi": {
+    "stars": 102,
+    "updated": "2018-06-09",
+    "license": null,
+    "language": "Shell",
+    "release": null
+  },
+  "phuc-nt/scan-to-ebook": {
+    "stars": 122,
+    "updated": "2026-08-01",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "rdz-oss/BattyBirdNET-Pi": {
+    "stars": 126,
+    "updated": "2026-09-03",
+    "license": "Other",
+    "language": "PHP",
+    "release": null
+  },
+  "OVR92/BlinkPi": {
+    "stars": 106,
+    "updated": "2026-09-27",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "pageauc/pi-timolo": {
+    "stars": 577,
+    "updated": "2025-05-07",
+    "license": "MIT",
+    "language": "Python",
+    "release": null
+  },
+  "Sentry-Six/Sentry-USB-Rusty": {
+    "stars": 127,
+    "updated": "2026-12-28",
+    "license": "Other",
+    "language": "Rust",
+    "release": {
+      "name": "v2026.51.1",
+      "url": "https://github.com/Sentry-Six/Sentry-USB-Rusty/releases/tag/v2026.51.1",
+      "date": "2026-12-20"
+    }
+  },
+  "pageauc/speed-camera": {
+    "stars": 1118,
+    "updated": "2026-09-23",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "release": null
+  },
+  "marcone/teslausb": {
+    "stars": 2399,
+    "updated": "2026-05-06",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "v3.2",
+      "url": "https://github.com/marcone/teslausb/releases/tag/v3.2",
+      "date": "2023-01-28"
+    }
+  },
+  "ep1cman/unifi-protect-backup": {
+    "stars": 885,
+    "updated": "2026-11-29",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v0.14.3",
+      "url": "https://github.com/ep1cman/unifi-protect-backup/releases/tag/v0.14.3",
+      "date": "2026-04-07"
+    }
+  },
+  "backblaze-b2-samples/cloudflare-b2": {
+    "stars": 120,
+    "updated": "2026-11-28",
+    "license": "Apache-2.0",
+    "language": "JavaScript",
+    "release": null
+  },
+  "daptin/daptin": {
+    "stars": 1905,
+    "updated": "2026-12-27",
+    "license": "LGPL-3.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.13.86",
+      "url": "https://github.com/daptin/daptin/releases/tag/v0.13.86",
+      "date": "2026-12-27"
+    }
+  },
+  "brandur/rhttpserve": {
+    "stars": 39,
+    "updated": "2017-03-04",
+    "license": null,
+    "language": "Go",
+    "release": null
+  },
+  "debridmediamanager/zurg-public": {
+    "stars": 956,
+    "updated": "2026-12-12",
+    "license": "Other",
+    "language": "PowerShell",
+    "release": {
+      "name": "v1.0.2",
+      "url": "https://github.com/debridmediamanager/zurg-public/releases/tag/v1.0.2",
+      "date": "2026-12-11"
+    }
+  },
+  "veloxpack/csi-driver-rclone": {
+    "stars": 363,
+    "updated": "2026-12-15",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.5.1",
+      "url": "https://github.com/veloxpack/csi-driver-rclone/releases/tag/v0.5.1",
+      "date": "2026-11-06"
+    }
+  },
+  "wunderio/csi-rclone": {
+    "stars": 268,
+    "updated": "2026-12-16",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": null
+  },
+  "datashim-io/datashim": {
+    "stars": 528,
+    "updated": "2026-01-08",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "0.4.1",
+      "url": "https://github.com/datashim-io/datashim/releases/tag/0.4.1",
+      "date": "2024-11-22"
+    }
+  },
+  "home-operations/kopiur": {
+    "stars": 165,
+    "updated": "2026-12-28",
+    "license": "AGPL-3.0",
+    "language": "Rust",
+    "release": {
+      "name": "0.11.7",
+      "url": "https://github.com/home-operations/kopiur/releases/tag/0.11.7",
+      "date": "2026-12-28"
+    }
+  },
+  "simplyzee/kube-rclone": {
+    "stars": 147,
+    "updated": "2026-10-17",
+    "license": "Apache-2.0",
+    "language": "Mustache",
+    "release": null
+  },
+  "raymondshe/matchengine-raft": {
+    "stars": 376,
+    "updated": "2026-12-29",
+    "license": "MIT",
+    "language": "Rust",
+    "release": {
+      "name": "v0.0.24",
+      "url": "https://github.com/raymondshe/matchengine-raft/releases/tag/v0.0.24",
+      "date": "2026-12-27"
+    }
+  },
+  "stubbi/openclaw-operator": {
+    "stars": 402,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.40.0",
+      "url": "https://github.com/stubbi/openclaw-operator/releases/tag/v0.40.0",
+      "date": "2026-09-07"
+    }
+  },
+  "myelintek/primehub": {
+    "stars": 411,
+    "updated": "2026-01-13",
+    "license": "Apache-2.0",
+    "language": "Shell",
+    "release": {
+      "name": "v4.1.0",
+      "url": "https://github.com/myelintek/primehub/releases/tag/v4.1.0",
+      "date": "2025-05-26"
+    }
+  },
+  "utkuozdemir/pv-migrate": {
+    "stars": 2452,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v3.9.0",
+      "url": "https://github.com/utkuozdemir/pv-migrate/releases/tag/v3.9.0",
+      "date": "2026-12-09"
+    }
+  },
+  "yandex-cloud/k8s-csi-s3": {
+    "stars": 898,
+    "updated": "2026-05-05",
+    "license": "Other",
+    "language": "Go",
+    "release": {
+      "name": "v0.43.7",
+      "url": "https://github.com/yandex-cloud/k8s-csi-s3/releases/tag/v0.43.7",
+      "date": "2026-05-05"
+    }
+  },
+  "backube/volsync": {
+    "stars": 1069,
+    "updated": "2026-12-21",
+    "license": "AGPL-3.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.17.0",
+      "url": "https://github.com/backube/volsync/releases/tag/v0.17.0",
+      "date": "2026-10-21"
+    }
+  },
+  "jcwillox/hassio-rclone-backup": {
+    "stars": 207,
+    "updated": "2026-11-09",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v3.4.1",
+      "url": "https://github.com/jcwillox/hassio-rclone-backup/releases/tag/v3.4.1",
+      "date": "2026-06-02"
+    }
+  },
+  "SeleniumHQ/docker-selenium": {
+    "stars": 8662,
+    "updated": "2026-12-25",
+    "license": "Other",
+    "language": "Go",
+    "release": {
+      "name": "4.55.0-20261212",
+      "url": "https://github.com/SeleniumHQ/docker-selenium/releases/tag/4.55.0-20261212",
+      "date": "2026-12-12"
+    }
+  },
+  "TanayK07/expo-react-native-cicd": {
+    "stars": 774,
+    "updated": "2026-05-10",
+    "license": "MIT",
+    "language": "TypeScript",
+    "release": null
+  },
+  "expo/snack": {
+    "stars": 520,
+    "updated": "2026-12-28",
+    "license": "MIT",
+    "language": "TypeScript",
+    "release": null
+  },
+  "fleetdm/fleet": {
+    "stars": 7462,
+    "updated": "2026-12-29",
+    "license": "Other",
+    "language": "Go",
+    "release": {
+      "name": "fleet-v5.0.1",
+      "url": "https://github.com/fleetdm/fleet/releases/tag/fleet-v5.0.1",
+      "date": "2026-12-19"
+    }
+  },
+  "wei/rclone": {
+    "stars": 71,
+    "updated": "2019-08-29",
+    "license": null,
+    "language": "Dockerfile",
+    "release": {
+      "name": "v1.1.1",
+      "url": "https://github.com/wei/rclone/releases/tag/v1.1.1",
+      "date": "2019-08-11"
+    }
+  },
+  "taiki-e/install-action": {
+    "stars": 569,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "release": {
+      "name": "v2.91.12",
+      "url": "https://github.com/taiki-e/install-action/releases/tag/v2.91.12",
+      "date": "2026-12-28"
+    }
+  },
+  "omacom/omarchy-pkgs": {
+    "stars": 188,
+    "updated": "2026-12-29",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "probabl-ai/skore": {
+    "stars": 692,
+    "updated": "2026-12-18",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "skore/0.30.0",
+      "url": "https://github.com/probabl-ai/skore/releases/tag/skore/0.30.0",
+      "date": "2026-12-18"
+    }
+  },
+  "ublue-os/image-template": {
+    "stars": 909,
+    "updated": "2026-12-15",
+    "license": "Apache-2.0",
+    "language": "Just",
+    "release": null
+  },
+  "BrowserWorks/waterfox": {
+    "stars": 6457,
+    "updated": "2026-12-28",
+    "license": "Other",
+    "language": "JavaScript",
+    "release": {
+      "name": "6.7.11",
+      "url": "https://github.com/BrowserWorks/waterfox/releases/tag/6.7.11",
+      "date": "2026-12-28"
+    }
+  },
+  "InfuseAI/ArtiVC": {
+    "stars": 313,
+    "updated": "2026-08-08",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.11.0",
+      "url": "https://github.com/InfuseAI/ArtiVC/releases/tag/v0.11.0",
+      "date": "2023-02-07"
+    }
+  },
+  "kevin-hanselman/dud": {
+    "stars": 221,
+    "updated": "2025-07-27",
+    "license": "BSD-3-Clause",
+    "language": "Go",
+    "release": {
+      "name": "v0.4.5",
+      "url": "https://github.com/kevin-hanselman/dud/releases/tag/v0.4.5",
+      "date": "2024-06-29"
+    }
+  },
+  "git-annex-remote-rclone/git-annex-remote-rclone": {
+    "stars": 198,
+    "updated": "2026-06-20",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": {
+      "name": "v0.8",
+      "url": "https://github.com/git-annex-remote-rclone/git-annex-remote-rclone/releases/tag/v0.8",
+      "date": "2023-11-18"
+    }
+  },
+  "spwhitton/git-remote-gcrypt": {
+    "stars": 1036,
+    "updated": "2026-08-15",
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "release": null
+  },
+  "stefangweichinger/ansible-rclone": {
+    "stars": 191,
+    "updated": "2026-10-08",
+    "license": null,
+    "language": "Jinja",
+    "release": null
+  },
+  "geerlingguy/arm-nas": {
+    "stars": 241,
+    "updated": "2026-12-03",
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "release": null
+  },
+  "SimpleHomelab/Docker-Traefik": {
+    "stars": 3452,
+    "updated": "2026-11-08",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "v2025_10_15",
+      "url": "https://github.com/SimpleHomelab/Docker-Traefik/releases/tag/v2025_10_15",
+      "date": "2025-10-15"
+    }
+  },
+  "nix-community/home-manager": {
+    "stars": 10669,
+    "updated": "2026-12-29",
+    "license": "MIT",
+    "language": "Nix",
+    "release": null
+  },
+  "dadtronics/protondrive-linux": {
+    "stars": 212,
+    "updated": "2026-09-12",
+    "license": null,
+    "language": "Shell",
+    "release": null
+  },
+  "retronas/retronas": {
+    "stars": 1446,
+    "updated": "2026-12-26",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "saltyorg/Saltbox": {
+    "stars": 894,
+    "updated": "2026-12-23",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": null
+  },
+  "ravem/synology-pcloud-and-rclone": {
+    "stars": 110,
+    "updated": "2025-12-30",
+    "license": "MIT",
+    "language": null,
+    "release": null
+  },
+  "truenas/middleware": {
+    "stars": 2638,
+    "updated": "2026-12-28",
+    "license": "LGPL-3.0",
+    "language": "Python",
+    "release": null
+  },
+  "paradigmxyz/absorb": {
+    "stars": 148,
+    "updated": "2025-10-03",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "release": null
+  },
+  "NVIDIA/Megatron-Energon": {
+    "stars": 399,
+    "updated": "2026-12-07",
+    "license": "Other",
+    "language": "Python",
+    "release": {
+      "name": "8.0.0",
+      "url": "https://github.com/NVIDIA/Megatron-Energon/releases/tag/8.0.0",
+      "date": "2026-11-27"
+    }
+  },
+  "NVIDIA/multi-storage-client": {
+    "stars": 100,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "release": {
+      "name": "1.7.0",
+      "url": "https://github.com/NVIDIA/multi-storage-client/releases/tag/1.7.0",
+      "date": "2026-12-07"
+    }
+  },
+  "openai/openai-agents-python": {
+    "stars": 31641,
+    "updated": "2026-12-29",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "v0.30.0",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+      "date": "2026-12-24"
+    }
+  },
+  "Hitmasu/OpenCNPJ": {
+    "stars": 441,
+    "updated": "2026-12-05",
+    "license": "MIT",
+    "language": "Rust",
+    "release": null
+  },
+  "hyperknot/openfreemap": {
+    "stars": 6848,
+    "updated": "2026-12-21",
+    "license": "Other",
+    "language": "Python",
+    "release": null
+  },
+  "readthedocs/readthedocs.org": {
+    "stars": 8418,
+    "updated": "2026-12-29",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "2026.12.23",
+      "url": "https://github.com/readthedocs/readthedocs.org/releases/tag/2026.12.23",
+      "date": "2026-12-23"
+    }
+  },
+  "cs3org/reva": {
+    "stars": 226,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v3.17.0",
+      "url": "https://github.com/cs3org/reva/releases/tag/v3.17.0",
+      "date": "2026-12-11"
+    }
+  },
+  "rucio/rucio": {
+    "stars": 328,
+    "updated": "2026-12-14",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "release": {
+      "name": "42.1.0",
+      "url": "https://github.com/rucio/rucio/releases/tag/42.1.0",
+      "date": "2026-12-07"
+    }
+  },
+  "SeldonIO/seldon-core": {
+    "stars": 4786,
+    "updated": "2026-03-23",
+    "license": "Other",
+    "language": "Go",
+    "release": {
+      "name": "v2.10.2",
+      "url": "https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2",
+      "date": "2025-12-19"
+    }
+  },
+  "shelby/shelby-quickstart": {
+    "stars": 300,
+    "updated": "2026-12-15",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "influxdata/telegraf": {
+    "stars": 17976,
+    "updated": "2026-12-21",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v1.41.0",
+      "url": "https://github.com/influxdata/telegraf/releases/tag/v1.41.0",
+      "date": "2026-12-14"
+    }
+  },
+  "gitlab/encircle360-oss/rclone-nfs-server": {
+    "stars": 5,
+    "updated": "2021-08-19",
+    "license": "Apache License 2.0",
+    "language": "Dockerfile",
+    "release": null
+  },
+  "itzg/docker-mc-backup": {
+    "stars": 564,
+    "updated": "2026-12-25",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "2026.12.4",
+      "url": "https://github.com/itzg/docker-mc-backup/releases/tag/2026.12.4",
+      "date": "2026-12-25"
+    }
+  },
+  "lobaro/restic-backup-docker": {
+    "stars": 434,
+    "updated": "2026-10-20",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "release": {
+      "name": "v1.4.2",
+      "url": "https://github.com/lobaro/restic-backup-docker/releases/tag/v1.4.2",
+      "date": "2025-08-13"
+    }
+  },
+  "rtvkiz/minimal": {
+    "stars": 567,
+    "updated": "2026-12-29",
+    "license": "Other",
+    "language": "Shell",
+    "release": null
+  },
+  "docker/mumiehub/rclone-mount": {
+    "stars": 79,
+    "updated": "2026-12-08",
+    "release": {
+      "name": "v1.76.0-r1",
+      "url": "https://hub.docker.com/r/mumiehub/rclone-mount/tags?name=v1.76.0-r1",
+      "date": "2026-12-08"
+    }
+  },
+  "openbridge/ob_bulkstash": {
+    "stars": 117,
+    "updated": "2020-09-21",
+    "license": "MIT",
+    "language": "Shell",
+    "release": {
+      "name": "1.47.0",
+      "url": "https://github.com/openbridge/ob_bulkstash/releases/tag/1.47.0",
+      "date": "2019-05-31"
+    }
+  },
+  "docker/pfidr/rclone": {
+    "stars": 16,
+    "updated": "2025-08-19",
+    "release": {
+      "name": "latest",
+      "url": "https://hub.docker.com/r/pfidr/rclone/tags?name=latest",
+      "date": "2025-08-19"
+    }
+  },
+  "docker/rayou/rclone": {
+    "stars": 3,
+    "updated": "2026-09-05",
+    "release": {
+      "name": "v1.75.1",
+      "url": "https://hub.docker.com/r/rayou/rclone/tags?name=v1.75.1",
+      "date": "2026-09-05"
+    }
+  },
+  "docker/rclone/rclone": {
+    "stars": 277,
+    "updated": "2026-12-26",
+    "release": {
+      "name": "sha-b4c8d8d",
+      "url": "https://hub.docker.com/r/rclone/rclone/tags?name=sha-b4c8d8d",
+      "date": "2026-12-26"
+    }
+  },
+  "djmaze/resticker": {
+    "stars": 720,
+    "updated": "2026-07-07",
+    "license": "Apache-2.0",
+    "language": "Shell",
+    "release": {
+      "name": "1.8.2",
+      "url": "https://github.com/djmaze/resticker/releases/tag/1.8.2",
+      "date": "2025-12-01"
+    }
+  },
+  "docker/tynor88/rclone": {
+    "stars": 25,
+    "updated": "2020-04-17",
+    "release": {
+      "name": "latest",
+      "url": "https://hub.docker.com/r/tynor88/rclone/tags?name=latest",
+      "date": "2020-04-17"
+    }
+  },
+  "BenjiThatFoxGuy/bclone": {
+    "stars": 112,
+    "updated": "2026-12-21",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v1.76.5",
+      "url": "https://github.com/BenjiThatFoxGuy/bclone/releases/tag/v1.76.5",
+      "date": "2026-12-21"
+    }
+  },
+  "NyaMisty/fclone": {
+    "stars": 77,
+    "updated": "2023-09-12",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "action_build",
+      "url": "https://github.com/NyaMisty/fclone/releases/tag/action_build",
+      "date": "2022-02-05"
+    }
+  },
+  "dogbutcat/gclone": {
+    "stars": 199,
+    "updated": "2026-12-21",
+    "license": null,
+    "language": "Go",
+    "release": {
+      "name": "v1.76.1-mod1.6.8",
+      "url": "https://github.com/dogbutcat/gclone/releases/tag/v1.76.1-mod1.6.8",
+      "date": "2026-12-21"
+    }
+  },
+  "openma-ai/open-managed-agents": {
+    "stars": 407,
+    "updated": "2026-12-29",
+    "license": "Apache-2.0",
+    "language": "TypeScript",
+    "release": {
+      "name": "@openma/sdk@1.2.1",
+      "url": "https://github.com/openma-ai/open-managed-agents/releases/tag/%40openma/sdk%401.2.1",
+      "date": "2026-11-25"
+    }
+  },
+  "wiserain/rclone": {
+    "stars": 262,
+    "updated": "2026-12-11",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v1.76.1-345",
+      "url": "https://github.com/wiserain/rclone/releases/tag/v1.76.1-345",
+      "date": "2026-12-11"
+    }
+  },
+  "gaoyb7/rclone-release": {
+    "stars": 559,
+    "updated": "2025-01-19",
+    "license": null,
+    "language": null,
+    "release": {
+      "name": "v1_20250119",
+      "url": "https://github.com/gaoyb7/rclone-release/releases/tag/v1_20250119",
+      "date": "2025-01-19"
+    }
+  },
+  "tgdrive/rclone": {
+    "stars": 124,
+    "updated": "2026-12-12",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "v1.76.1",
+      "url": "https://github.com/tgdrive/rclone/releases/tag/v1.76.1",
+      "date": "2026-12-12"
+    }
+  },
+  "lra/mackup": {
+    "stars": 15377,
+    "updated": "2026-12-19",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "release": {
+      "name": "0.12.0",
+      "url": "https://github.com/lra/mackup/releases/tag/0.12.0",
+      "date": "2026-12-19"
+    }
+  },
+  "Lesmiscore/rclone-config-builder": {
+    "stars": 1,
+    "updated": "2026-12-24",
+    "license": "MIT",
+    "language": "JavaScript",
+    "release": null
+  },
+  "rclone/rclone-openapi": {
+    "stars": 49,
+    "updated": "2026-11-11",
+    "license": "MIT",
+    "language": "JavaScript",
+    "release": null
+  },
+  "ngosang/restic-exporter": {
+    "stars": 166,
+    "updated": "2026-11-16",
+    "license": "MIT",
+    "language": "Python",
+    "release": {
+      "name": "2.2.1",
+      "url": "https://github.com/ngosang/restic-exporter/releases/tag/2.2.1",
+      "date": "2026-11-16"
+    }
+  },
+  "scaleway/scaleway-cli": {
+    "stars": 1037,
+    "updated": "2026-12-28",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "release": {
+      "name": "v2.69.0",
+      "url": "https://github.com/scaleway/scaleway-cli/releases/tag/v2.69.0",
+      "date": "2026-12-17"
+    }
+  },
+  "b3nj5m1n/xdg-ninja": {
+    "stars": 3436,
+    "updated": "2026-10-04",
+    "license": "MIT",
+    "language": "Haskell",
+    "release": {
+      "name": "v0.2.0.2",
+      "url": "https://github.com/b3nj5m1n/xdg-ninja/releases/tag/v0.2.0.2",
+      "date": "2024-02-04"
+    }
+  },
+  "alexellis/arkade": {
+    "stars": 4628,
+    "updated": "2026-12-19",
+    "license": "MIT",
+    "language": "Go",
+    "release": {
+      "name": "0.12.3",
+      "url": "https://github.com/alexellis/arkade/releases/tag/0.12.3",
+      "date": "2026-12-19"
+    }
+  },
+  "centminmod/centminmod": {
+    "stars": 665,
+    "updated": "2026-12-29",
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "release": null
+  },
+  "innobead/huber": {
+    "stars": 231,
+    "updated": "2025-02-18",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "release": {
+      "name": "v1.0.11",
+      "url": "https://github.com/innobead/huber/releases/tag/v1.0.11",
+      "date": "2025-02-15"
+    }
+  },
+  "swizzin/swizzin": {
+    "stars": 2391,
+    "updated": "2026-12-21",
+    "license": "GPL-3.0",
+    "language": "Shell",
+    "release": null
+  },
+  "SynoCommunity/spksrc": {
+    "stars": 3242,
+    "updated": "2026-12-29",
+    "license": "Other",
+    "language": "Makefile",
+    "release": null
+  },
+  "sigoden/argc-completions": {
+    "stars": 472,
+    "updated": "2026-12-20",
+    "license": "MIT",
+    "language": "Shell",
+    "release": null
+  },
+  "Dicklesworthstone/destructive_command_guard": {
+    "stars": 6461,
+    "updated": "2026-12-28",
+    "license": "Other",
+    "language": "Rust",
+    "release": {
+      "name": "v0.18.1",
+      "url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/tag/v0.18.1",
+      "date": "2026-12-06"
+    }
+  },
+  "sagan/ptool": {
+    "stars": 459,
+    "updated": "2025-12-28",
+    "license": "AGPL-3.0",
+    "language": "Go",
+    "release": {
+      "name": "v0.1.10",
+      "url": "https://github.com/sagan/ptool/releases/tag/v0.1.10",
+      "date": "2025-01-24"
+    }
+  }
+}

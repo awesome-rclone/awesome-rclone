@@ -1,0 +1,35 @@
+{
+  "name": "awesome-rclone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.ts tests/*.test.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "update:flags": "node scripts/update-flags.mjs",
+    "update:projects": "node scripts/update-projects.mjs"
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "^5.3.1",
+    "astro": "^7.5.1",
+    "fuse.js": "^7.5.0",
+    "hast-util-sanitize": "^5.0.2",
+    "hast-util-to-html": "^9.0.5",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-hast": "^13.2.2",
+    "mdast-util-to-string": "^4.0.0",
+    "re2js": "^2.13.1",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3",
+    "ultrahtml": "^1.7.0"
+  }
+}

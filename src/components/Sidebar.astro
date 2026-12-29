@@ -1,0 +1,82 @@
+---
+import { base, categories, contribute, deployment, tools, upstream, type Section } from "../lib/site";
+import Icon from "./Icon.astro";
+
+type Props = { current?: Section; onCategory?: boolean; combined?: boolean; tool?: { href: string } };
+const { current, onCategory, combined, tool } = Astro.props;
+const overview = !tool && !current && !combined;
+const sections = combined ? deployment.sections : current && onCategory ? current.groups : [];
+---
+<aside class="contents">
+  <div class="sticky">
+    {sections.length > 0 && <nav aria-label="On this page">
+      <p>On this page</p>
+      {sections.map(group => <a href={"#" + group.id}>{group.name}</a>)}
+    </nav>}
+    <nav aria-label="Categories">
+      <p>Categories</p>
+      {categories.map(category => (
+        <a class:list={["category-link", { active: current?.slug === category.slug }]} href={category.href}
+          aria-current={onCategory && current?.slug === category.slug ? "page" : undefined}>
+          {category.name}<span>{category.entries.length}</span>
+        </a>
+      ))}
+    </nav>
+    <nav aria-label="Tools">
+      <p>Tools</p>
+      {tools.map(item => (
+        <a class:list={[{ active: item.href === tool?.href }]} href={item.href}
+          aria-current={item.href === tool?.href ? "page" : undefined}>{item.name}</a>
+      ))}
+    </nav>
+  </div>
+</aside>
+<aside class="rail" aria-label="Resources">
+  <slot />
+  {overview && <section id="what-is-rclone" class="panel">
+    <h2>What is rclone?</h2>
+    <div class="panel-body">
+      <a class="wordmark" href={upstream}>
+        <picture>
+          <source media="(prefers-color-scheme:dark)" srcset={base+"img/logo_on_dark__horizontal_color.svg"} />
+          <img alt="Rclone" src={base+"img/logo_on_light__horizontal_color.svg"} width="226" height="53" />
+        </picture>
+      </a>
+      <p>Rclone is a command-line tool for copying, syncing and mounting files across more than 70 cloud storage providers and protocols.</p>
+      <a href={upstream+"install/"}>Install rclone <Icon name="outside" /></a>
+    </div>
+  </section>}
+  {current && current.docs.length > 0 && <section class="panel">
+    <h2>Rclone documentation</h2>
+    <ul class="panel-list">
+      {current.docs.map(([label, path]) => <li><a href={new URL(path, upstream)}>{label} <Icon name="outside" /></a></li>)}
+    </ul>
+  </section>}
+  {current && deployment.sections.includes(current) && <section class="panel">
+    <h2>Deployment</h2>
+    <div class="panel-body">
+      <a href={deployment.href}>Compare Docker images and integrations <Icon name="arrow" /></a>
+    </div>
+  </section>}
+  {overview && <section class="panel">
+    <h2>Rclone tools</h2>
+    <ul class="panel-list">
+      {tools.map(item => <li><a href={item.href}>{item.name} <Icon name="arrow" /></a></li>)}
+    </ul>
+  </section>}
+  {overview && <section class="panel">
+    <h2>Start here</h2>
+    <ul class="panel-list">
+      <li><a href={upstream+"commands/rclone_config/"}>Configure a remote <Icon name="outside" /></a></li>
+      <li><a href={upstream+"commands/rclone_copy/"}>Copy files <Icon name="outside" /></a></li>
+      <li><a href={upstream+"overview/"}>Compare storage providers <Icon name="outside" /></a></li>
+    </ul>
+  </section>}
+  <section id="contributing" class="panel">
+    <h2>Contributing</h2>
+    <div class="panel-body">
+      <p>Know a project that belongs here? Suggest it or update an existing entry on GitHub.</p>
+      <a href={contribute}>Contribution guidelines <Icon name="arrow" /></a>
+    </div>
+  </section>
+</aside>

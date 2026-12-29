@@ -1,0 +1,107 @@
+---
+import Layout from "../../Layout.astro";
+import Entries from "../../components/Entries.astro";
+import Icon from "../../components/Icon.astro";
+import catalog from "../../data/projects.json";
+import type { Project } from "../../lib/directory";
+import { projectHref, projects, relatedEntries, sectionFor } from "../../lib/site";
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { project: project.slug }, props: { project } }));
+}
+type Props = { project: Project };
+const { project } = Astro.props;
+const { entries, source, key, host } = project;
+const first = entries[0];
+const category = sectionFor(first.category);
+const title = first.name;
+const href = projectHref(project);
+const image = host === "Docker Hub";
+type Details = {
+  stars: number; updated: string; license?: string | null; language?: string | null;
+  release: { name: string; url: string; date: string | null } | null;
+};
+const details = (catalog as Record<string, Details>)[project.slug];
+const formatDate = (date: string) => new Date(date).toLocaleDateString("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+const command = image ? "docker pull " + key : "git clone " + source + ".git";
+const related = relatedEntries(project);
+const summary = entries.length === 1 ? first.description : entries.map(item => item.description).join(" ");
+const description = summary.length > 160 ? summary.slice(0,157).replace(/\s+\S*$/, "") + "…" : summary;
+const links = image ? [["Image tags", "/tags"]]
+  : host === "GitLab" ? [["README", "#readme"], ["Releases", "/-/releases"]]
+  : [["README", "#readme"], ["Issues", "/issues"], ["Releases", "/releases"]];
+const entity = {
+  "@type": image ? "SoftwareApplication" : "SoftwareSourceCode",
+  name: title, description, url: source, ...(image ? { operatingSystem: "Docker" } : { codeRepository: source }),
+  programmingLanguage: details?.language ?? undefined,
+  license: details?.license ?? undefined,
+  ...(image ? {} : { version: details?.release?.name }),
+};
+---
+<Layout title={title+" | "+category.name+" | Awesome Rclone"} description={description} href={href}
+  current={category} crumbs={[category, { name: title, href }]} entity={entity}>
+  <h1>{title}</h1>
+  {entries.map(entry => {
+    const section = sectionFor(entry.category);
+    const group = section.groups.find(group => group.name === entry.group);
+    return <section class="listing">
+      {entries.length > 1 && <h2>{entry.group || section.name}</h2>}
+      <p set:html={entry.html} />
+      {group && <a class="location" href={section.href+"#"+group.id}>Browse {group.name} in {section.name}</a>}
+      {entry.source.includes("#") && <a class="location" href={entry.source}>{entry.group} documentation <Icon name="outside" /></a>}
+    </section>;
+  })}
+  {details && <dl class="project-facts">
+    <div><dt>Stars</dt><dd>{details.stars.toLocaleString("en-US")}</dd></div>
+    <div><dt>Last update</dt><dd><time datetime={details.updated}>{formatDate(details.updated)}</time></dd></div>
+    {!image && <>
+      <div><dt>License</dt><dd>{details.license ?? "Unspecified"}</dd></div>
+      <div><dt>Language</dt><dd>{details.language ?? "Unspecified"}</dd></div>
+    </>}
+    <div>
+      <dt>{image ? "Latest tag" : "Latest release"}</dt>
+      <dd>{details.release
+        ? <a href={details.release.url} title={details.release.date ? formatDate(details.release.date) : undefined}>{details.release.name} <Icon name="outside" /></a>
+        : "None published"}</dd>
+    </div>
+  </dl>}
+  <a class="primary" href={source}>View on {host} <Icon name="outside" /></a>
+
+  <h2>{image ? "Pull the image" : "Clone the repository"}</h2>
+  <div class="snippet">
+    <pre tabindex="0"><code>{command}</code></pre>
+    <button type="button" aria-label="Copy command" hidden><Icon name="copy" /><span aria-live="polite">Copy</span></button>
+  </div>
+  {related.length > 0 && <section>
+    <h2>Related projects</h2>
+    <Entries entries={related} preview anchors={false} />
+  </section>}
+
+  <section class="panel" slot="sidebar">
+    <h2>{host} repository</h2>
+    <ul class="panel-list">
+      <li><a href={source}><span><Icon name="box" /> {key}</span> <Icon name="outside" /></a></li>
+      {links.map(([label, path]) => <li><a href={source + path}>{label} <Icon name="outside" /></a></li>)}
+    </ul>
+  </section>
+</Layout>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>(".snippet button")!;
+  const label = copy.querySelector("span")!;
+  const code = document.querySelector<HTMLElement>(".snippet code")!;
+  copy.hidden = false;
+  let timeout: ReturnType<typeof setTimeout>;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent!);
+      label.textContent = "Copied";
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      label.textContent = "Select & copy";
+    }
+    clearTimeout(timeout);
+    timeout = setTimeout(() => label.textContent = "Copy", 2400);
+  });
+</script>

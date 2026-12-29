@@ -1,0 +1,33 @@
+---
+import Layout from "../Layout.astro";
+import CategoryEntries from "../components/CategoryEntries.astro";
+import { bandwidthCalculator, base, categories, entryHref, filterBuilder, flagExplainer, systemdGenerator, type Section } from "../lib/site";
+
+export function getStaticPaths() {
+  return categories.map((category, index) => ({ params: { category: category.slug }, props: { category, index } }));
+}
+type Props = { category: Section; index: number };
+const { category, index } = Astro.props;
+const { title, intro, href, teaser, name } = category;
+const previous = categories[index-1], next = categories[index+1];
+const items = category.entries.map(entry => ({ name: entry.name, href: entryHref(entry) }));
+const webGui = categories.flatMap(section => section.entries).find(entry => entry.repository?.key === "rclone/rclone-web");
+---
+<Layout title={title+" | Awesome Rclone"} description={teaser} href={href} current={category} onCategory crumbs={[category]} items={items}>
+  <h1 id={category.id}>{name}</h1>
+  <p class="lead">
+    {intro || teaser}
+    {category.slug === "official-resources" && webGui && <> Open <a href={entryHref(webGui)}>rclone-web</a> with <code>rclone gui</code> to browse your remotes.</>}
+    {category.slug === "sync-and-backup-tools" && <> Before a large transfer, <a href={filterBuilder.href}>test your filters</a> and <a href={bandwidthCalculator.href}>estimate the transfer time</a>.</>}
+    {category.slug === "automation-and-scripts" && <> On Linux, <a href={systemdGenerator.href}>generate a systemd service and timer</a> for recurring jobs.</>}
+    {category.slug === "utilities-and-miscellaneous" && <> You can also <a href={flagExplainer.href}>check the flags in an rclone command</a>.</>}
+  </p>
+  {category.groups.length > 0 && <nav class="jump" aria-label="Subcategories">
+    {category.groups.map(group => <a href={"#"+group.id}>{group.name}</a>)}
+  </nav>}
+  <CategoryEntries category={category} />
+  <nav class="adjacent" aria-label="Other categories">
+    <a href={previous?.href ?? base}>← {previous?.name ?? "All categories"}</a>
+    <a href={next?.href ?? base}>{next?.name ?? "All categories"} →</a>
+  </nav>
+</Layout>

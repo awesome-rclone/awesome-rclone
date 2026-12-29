@@ -1,0 +1,95 @@
+---
+import "./styles.css";
+import Header from "./components/Header.astro";
+import Sidebar from "./components/Sidebar.astro";
+import Search from "./components/Search.astro";
+import { absolute, base, contribute, name, socialKey, source, upstream, type Section } from "./lib/site";
+
+type Link = { name: string; href: string };
+type Props = {
+  title: string; description: string; href?: string;
+  crumbs?: Link[]; current?: Section; onCategory?: boolean; combined?: boolean;
+  items?: Link[]; entity?: object; tool?: Link;
+};
+const { title, description, href, crumbs = [], current, onCategory, combined, items, entity } = Astro.props;
+const canonical = href && absolute(href);
+const website = { "@id": absolute("#website") };
+const trail = [{ name, href: base }, ...crumbs];
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { ...website, "@type": "WebSite", url: absolute(base), name, inLanguage: "en" },
+    {
+      "@type": items ? "CollectionPage" : "WebPage", name: title, description, url: canonical,
+      isPartOf: website, inLanguage: "en",
+      mainEntity: items ? {
+        "@type": "ItemList", numberOfItems: items.length,
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem", position: index + 1, name: item.name, url: absolute(item.href),
+        })),
+      } : entity,
+    },
+    ...(crumbs.length ? [{
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((item, index) => ({
+        "@type": "ListItem", position: index + 1, name: item.name, item: absolute(item.href),
+      })),
+    }] : []),
+  ],
+};
+const image = href && absolute("social/" + socialKey(href) + ".png");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#343a40" />
+    <link rel="icon" type="image/png" href={base+"img/rclone-32x32.png"} />
+    <link rel="alternate" type="text/plain" href={base+"llms.txt"} />
+    {canonical ? <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:site_name" content={name} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={title} />
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
+    </> : <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <div class="layout">
+      <main id="main">
+        <Search />
+        <div id="content">
+          {crumbs.length > 0 && <nav aria-label="Breadcrumb" class="breadcrumbs">
+            {trail.slice(0,-1).map(item => <><a href={item.href}>{item.name}</a><span aria-hidden="true">/</span></>)}
+            <span aria-current="page">{crumbs.at(-1)!.name}</span>
+          </nav>}
+          <slot />
+        </div>
+      </main>
+      <Sidebar current={current} onCategory={onCategory} combined={combined} tool={Astro.props.tool}><slot name="sidebar" /></Sidebar>
+      <footer>
+        <a href={source}>Source on GitHub</a>
+        <a href={contribute}>Add a project</a>
+        <a href={upstream}>rclone.org</a>
+        <a href={base+"llms.txt"}>llms.txt</a>
+        <a href={base+"sitemap.xml"}>Sitemap</a>
+      </footer>
+    </div>
+  </body>
+</html>

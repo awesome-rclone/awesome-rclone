@@ -1,0 +1,18 @@
+---
+import CategoryEntries from "../components/CategoryEntries.astro";
+import Layout from "../Layout.astro";
+import { deployment, entryHref } from "../lib/site";
+const { title, description, href, name, sections } = deployment;
+const items = sections.flatMap(c => c.entries.map(entry => ({ name: entry.name, href: entryHref(entry) })));
+---
+<Layout title={title+" | Awesome Rclone"} description={description} href={href} items={items} crumbs={[deployment]} combined>
+  <h1>{name}</h1>
+  <p class="lead">Use a Docker image when you control the container. For a service that already manages your workload, look for a storage driver, add-on or workflow step.</p>
+  {sections.map(category => (
+    <section id={category.id}>
+      <h2><a href={category.href}>{category.name}</a></h2>
+      <p>{category.teaser}</p>
+      <CategoryEntries category={category} combined />
+    </section>
+  ))}
+</Layout>

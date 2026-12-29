@@ -1,0 +1,64 @@
+---
+import { base, categories, contribute, name, source, tools, upstream } from "../lib/site";
+import Icon from "./Icon.astro";
+---
+<header class="navbar">
+  <a class="brand" href={base}>
+    <span><img src={base+"img/logo_on_dark__horizontal_color.svg"} alt="" width="154" height="36" /></span>
+    {name}
+  </a>
+  <button type="button" class="toggle" aria-label="Toggle navigation" aria-controls="primary" aria-expanded="false" hidden><Icon name="menu" /></button>
+  <nav id="primary" aria-label="Main">
+    <details class="dropdown" name="main-menu">
+      <summary>Categories <Icon name="down" /></summary>
+      <ul>
+        <li><a href={base}>All categories</a></li>
+        {categories.map(category => <li><a href={category.href}>{category.name}</a></li>)}
+      </ul>
+    </details>
+    <details class="dropdown" name="main-menu">
+      <summary>Tools <Icon name="down" /></summary>
+      <ul>
+        {tools.map(tool => <li><a href={tool.href}>{tool.name}</a></li>)}
+      </ul>
+    </details>
+    <a href={upstream + "docs/"}>Docs</a>
+    <a href={upstream + "downloads/"}>Downloads</a>
+    <a href="https://forum.rclone.org/">Forum</a>
+    <a href={source}>GitHub</a>
+    <a class="add" href={contribute}><Icon name="plus" /> Add a project</a>
+  </nav>
+  <form role="search" data-index={base + "search-index.json"} hidden>
+    <Icon name="search" />
+    <input id="search-input" type="search" aria-label="Search projects, tools and guides" placeholder="Search the site" aria-controls="search-results" autocomplete="off" />
+  </form>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>(".navbar")!;
+  const toggle = header.querySelector<HTMLButtonElement>(".toggle")!;
+  const dropdowns = header.querySelectorAll("details");
+  const nav = header.querySelector("nav")!;
+  toggle.hidden = false;
+  function setOpen(open: boolean) {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (!open) dropdowns.forEach(menu => menu.open = false);
+  }
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  function dismiss(event: Event) {
+    if (!nav.contains(event.target as Node) && !toggle.contains(event.target as Node)) setOpen(false);
+    else dropdowns.forEach(menu => { if (!menu.contains(event.target as Node)) menu.open = false; });
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const dropdown = header.querySelector<HTMLDetailsElement>("details[open]");
+    if (dropdown) {
+      dropdown.open = false;
+      dropdown.querySelector("summary")!.focus();
+    } else if (toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

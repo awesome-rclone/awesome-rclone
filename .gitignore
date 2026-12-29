@@ -1,3 +1,7 @@
 .work
 .DS_Store
 _site
+node_modules/
+.astro/
+dist/
+.page-dates.json

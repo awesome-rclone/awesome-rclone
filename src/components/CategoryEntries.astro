@@ -1,0 +1,16 @@
+---
+import type { Section } from "../lib/site";
+import Entries from "./Entries.astro";
+
+type Props = { category: Section; combined?: boolean };
+const { category, combined } = Astro.props;
+const ungrouped = category.entries.filter(entry => !entry.group);
+const Heading = combined ? "h3" : "h2";
+---
+{ungrouped.length > 0 && <Entries entries={ungrouped} />}
+{category.groups.map(group => (
+  <section id={group.id}>
+    <Heading><a class="anchor" href={"#" + group.id}>{group.name}</a></Heading>
+    <Entries entries={group.entries} />
+  </section>
+))}

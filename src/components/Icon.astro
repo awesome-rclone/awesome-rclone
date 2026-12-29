@@ -1,0 +1,15 @@
+---
+const icons = {
+  search: "M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0",
+  menu: "M3 5h18M3 12h18M3 19h18",
+  down: "m6 9 6 6 6-6",
+  plus: "M12 5v14M5 12h14",
+  arrow: "M3 12h17m-6-6 6 6-6 6",
+  outside: "M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M13 3h8v8m0-8L10 14",
+  copy: "M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2M4 16h-1a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v2",
+  close: "M5 5l14 14M19 5 5 19",
+  box: "m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10m-5-17 9 5",
+};
+type Props = { name: keyof typeof icons };
+---
+<svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[Astro.props.name]} /></svg>

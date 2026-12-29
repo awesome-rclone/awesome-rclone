@@ -1,0 +1,114 @@
+---
+import Layout from "../../Layout.astro";
+import Icon from "../../components/Icon.astro";
+import ToolOutput from "../../components/ToolOutput.astro";
+import { bandwidthCalculator as tool, flagExplainer, sectionFor, systemdGenerator, upstream } from "../../lib/site";
+import { rates, sizes } from "../../lib/tools/bandwidth";
+import "../../styles/tools.css";
+---
+<Layout title="Rclone bandwidth calculator and transfer time | Awesome Rclone" {...tool} tool={tool} crumbs={[tool]}
+  entity={{ "@type": "WebApplication", name: "Rclone bandwidth calculator", applicationCategory: "DeveloperApplication", operatingSystem: "Web" }}>
+  <h1>Rclone bandwidth calculator</h1>
+  <p>Estimate how long a transfer will take and set a speed limit that leaves room for other traffic.</p>
+  <noscript>Enable JavaScript to calculate transfer time.</noscript>
+  <div class="tool" id="bandwidth">
+    <div class="builder-panel">
+      <div class="input-grid">
+        {[
+          { id: "amount", label: "Transfer size", value: 100, options: sizes, unit: "GB" },
+          { id: "upload", label: "Connection speed", value: 100, options: rates, unit: "Mbps" },
+          { id: "download", label: "Download speed", value: 500, options: rates, unit: "Mbps" },
+        ].map(({id, label, value, options, unit}) => (
+          <div id={id+"-field"} hidden={id === "download"}>
+            <label for={id}>{label}</label>
+            <div class="unit-field">
+              <input id={id} type="number" step="any" min="0" inputmode="decimal" value={value} />
+              <select id={id+"-unit"} aria-label={label+" unit"}>
+                {Object.keys(options).map(key => <option selected={key === unit}>{key}</option>)}
+              </select>
+            </div>
+          </div>
+        ))}
+      </div>
+      <label class="check-line"><input type="checkbox" id="split" /> Set upload and download speeds separately</label>
+      <div class="line"><label for="percent" class="field-title">Bandwidth to use</label><strong id="share"></strong></div>
+      <input id="percent" type="range" min="1" max="100" step="1" value="80" />
+      <p class="hint" id="reserve"></p>
+    </div>
+    <p id="rate-error" class="notice" role="alert" hidden></p>
+    <div id="rate-results" hidden>
+      <div class="estimates" role="status">
+        <div><span id="time-label">Estimated transfer time</span><strong id="up-time"></strong><span id="up-rate"></span></div>
+        <div id="down-result" hidden><span>Download time</span><strong id="down-time"></strong><span id="down-rate"></span></div>
+      </div>
+      <h2>Bandwidth limit</h2>
+      <ToolOutput id="limit-output" label="bandwidth limit" />
+      <p class="hint" id="limit-help"></p>
+      <p>Append the flag to your rclone command. Use the <a href={flagExplainer.href}>flag explainer</a> to review the other options.</p>
+    </div>
+  </div>
+  <Fragment slot="sidebar">
+    <section class="panel">
+      <h2>Bits and bytes</h2>
+      <div class="panel-body">
+        <p>Internet speeds usually use megabits per second (Mbps). Eight bits make one byte.</p>
+        <p>At 100 Mbps, using 80% of the connection gives 10 MB/s, or about 9.54 MiB/s.</p>
+        <p>Rclone reads <code>M</code> as MiB/s. The calculator uses <code>B</code> for exact byte rates when needed.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>About the estimate</h2>
+      <div class="panel-body">
+        <p>The estimate assumes a constant rate. Small files, latency and provider limits can increase the actual time.</p>
+        <p>Upload and download estimates each cover the full transfer size.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Related tools and docs</h2>
+      <ul class="panel-list">
+        <li><a href={systemdGenerator.href}>Schedule a transfer <Icon name="arrow" /></a></li>
+        <li><a href={sectionFor("sync-and-backup-tools").href}>Sync and backup tools <Icon name="arrow" /></a></li>
+        <li><a href={upstream + "docs/#bwlimit-bwtimetable"}>Bandwidth limits <Icon name="outside" /></a></li>
+      </ul>
+    </section>
+  </Fragment>
+</Layout>
+
+<script>
+  import { bandwidth, type sizes, type rates } from "../../lib/tools/bandwidth";
+  const get = (id: string) => document.getElementById(id)!;
+  const field = (id: string) => get(id) as HTMLInputElement;
+  const rate = (id: string) => ({ speed: field(id).valueAsNumber, unit: field(id + "-unit").value as keyof typeof rates });
+  function update() {
+    const split = field("split").checked;
+    const percent = field("percent").valueAsNumber;
+    get("share").textContent = percent + "%";
+    get("reserve").textContent = (100 - percent) + "% left for other traffic.";
+    get("download-field").hidden = !split;
+    get("down-result").hidden = !split;
+    document.querySelector('label[for="upload"]')!.textContent = split ? "Upload speed" : "Connection speed";
+    get("time-label").textContent = split ? "Upload time" : "Estimated transfer time";
+    try {
+      const { up, down, flag } = bandwidth({
+        size: field("amount").valueAsNumber, unit: field("amount-unit").value as keyof typeof sizes,
+        upload: rate("upload"), download: split ? rate("download") : undefined, percent,
+      });
+      get("up-time").textContent = up.time;
+      get("up-rate").textContent = up.speed;
+      if (down) {
+        get("down-time").textContent = down.time;
+        get("down-rate").textContent = down.speed;
+      }
+      get("limit-output").textContent = flag;
+      get("limit-help").textContent = split ? "Upload comes first, followed by download." : "This limit applies to both upload and download.";
+      get("rate-error").hidden = true;
+      get("rate-results").hidden = false;
+    } catch (error) {
+      get("rate-results").hidden = true;
+      get("rate-error").textContent = (error as Error).message;
+      get("rate-error").hidden = false;
+    }
+  }
+  get("bandwidth").addEventListener("input", update);
+  update();
+</script>

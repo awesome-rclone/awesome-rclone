@@ -1,0 +1,147 @@
+---
+import Layout from "../../Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { filterBuilder as tool, flagExplainer, systemdGenerator, upstream } from "../../lib/site";
+import "../../styles/tools.css";
+---
+<Layout title="Rclone filter builder for --include, --exclude and --filter | Awesome Rclone"
+  {...tool} tool={tool} crumbs={[tool]}
+  entity={{ "@type": "WebApplication", name: "Rclone filter builder", applicationCategory: "DeveloperApplication", operatingSystem: "Web" }}>
+  <h1>Rclone filter builder</h1>
+  <p>Choose which files to include or exclude, test the rules on sample paths and copy the flags into your command.</p>
+  <noscript>Enable JavaScript to build and test filters in this browser.</noscript>
+  <div class="tool" id="builder">
+    <div class="examples">
+      <span>Examples</span>
+      <button data-preset="clutter">Skip clutter</button>
+      <button data-preset="photos">Photos only</button>
+      <button data-preset="code">Source code</button>
+      <button id="reset-rules" class="link-button"><Icon name="close" /> Clear</button>
+    </div>
+
+    <section class="builder-panel">
+      <div class="line"><h2>Filter rules</h2><span class="hint">First match wins</span></div>
+      <ol id="rules"></ol>
+      <template id="rule-template">
+        <li class="rule">
+          <span class="row-index"></span>
+          <select class="action">
+            <option value="exclude">Exclude</option>
+            <option value="include">Include</option>
+          </select>
+          <select class="kind">
+            <option value="extension">Extension</option>
+            <option value="folder">Folder</option>
+            <option value="file">File name</option>
+            <option value="glob">Glob pattern</option>
+          </select>
+          <input class="pattern" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" />
+          <div class="row-buttons">
+            <button data-action="up"><Icon name="arrow" /></button>
+            <button data-action="down"><Icon name="arrow" /></button>
+            <button data-action="remove"><Icon name="close" /></button>
+          </div>
+        </li>
+      </template>
+      <div class="line rule-controls">
+        <button id="add-rule" class="primary"><Icon name="plus" /> Add rule</button>
+        <button class="link-button" id="paste-rules" aria-expanded="false" aria-controls="import"><Icon name="copy" /> Paste rules</button>
+      </div>
+      <div id="import" hidden>
+        <label for="import-text" class="field-title">Paste a filter file</label>
+        <p class="hint">Use one + or - rule per line. This replaces the current rules. Comments are skipped.</p>
+        <textarea id="import-text" rows="4" spellcheck="false" placeholder={"- .git/**\n+ *.ts\n- **"}></textarea>
+        <p id="import-error" class="problem" role="alert"></p>
+        <button id="apply-import" class="secondary">Load rules</button>
+      </div>
+      <div class="line settings">
+        <label>Unmatched files
+          <select id="rest">
+            <option value="auto">Automatic</option>
+            <option value="include">Include</option>
+            <option value="exclude">Exclude</option>
+          </select>
+        </label>
+        <label><input id="ignore-case" type="checkbox" /> Ignore case</label>
+      </div>
+      <details id="limits">
+        <summary>Size, age and depth</summary>
+        <div class="limit-fields">
+          <label>Min size <input id="min-size" placeholder="1K" /></label>
+          <label>Max size <input id="max-size" placeholder="2GiB" /></label>
+          <label>Min age <input id="min-age" placeholder="1h" /></label>
+          <label>Max age <input id="max-age" placeholder="30d" /></label>
+          <label>Max depth <input id="max-depth" inputmode="numeric" placeholder="3" /></label>
+        </div>
+        <p class="hint">Use B, K, M or G for size and s, m, h, d, w, M or y for age. Depth 1 means root files only.</p>
+      </details>
+    </section>
+
+    <section class="output">
+      <div class="line">
+        <h2>Output</h2>
+        <div class="switch" role="group" aria-label="Output format">
+          <button data-format="flags" aria-pressed="true">Flags</button>
+          <button data-format="test" aria-pressed="false">Test command</button>
+          <button data-format="file" aria-pressed="false">Filter file</button>
+        </div>
+      </div>
+      <p class="notice" role="alert" id="rule-error" hidden></p>
+      <div id="output-content">
+        <div class="snippet">
+          <pre tabindex="0"><code id="output"></code></pre>
+          <button id="copy-output"><Icon name="copy" /><span aria-live="polite">Copy</span></button>
+        </div>
+        <div id="file-actions" hidden>
+          <button class="secondary" id="download">Download filters.txt</button>
+          <div class="snippet">
+            <pre tabindex="0"><code id="file-flags"></code></pre>
+            <button id="copy-file-flags"><Icon name="copy" /><span aria-live="polite">Copy flags</span></button>
+          </div>
+        </div>
+        <p class="hint" id="output-hint"></p>
+      </div>
+    </section>
+
+    <section class="test-files">
+      <div class="line"><h2><label for="paths">Test file paths</label></h2><span id="preview-count" role="status"></span></div>
+      <p class="hint" id="paths-hint">Enter one path per line, relative to the source. Add size and age if needed, as in <code>photo.jpg | 2M | 3d</code>. Paths stay in this browser.</p>
+      <textarea id="paths" rows="4" aria-describedby="paths-hint" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="photos/sunset.jpg"></textarea>
+      <ul class="entries" id="preview"></ul>
+      <p class="hint">For a final check, use the test command on your remote before copying or syncing.</p>
+    </section>
+  </div>
+
+  <Fragment slot="sidebar">
+    <section class="panel">
+      <h2>Pattern guide</h2>
+      <dl class="panel-body pattern-guide">
+        <dt><code>*.jpg</code></dt><dd>JPG files in any folder</dd>
+        <dt><code>*.{"{jpg,png}"}</code></dt><dd>Either extension</dd>
+        <dt><code>/photos/**</code></dt><dd>Everything under the root photos folder</dd>
+        <dt><code>cache/**</code></dt><dd>Contents of any cache folder</dd>
+        <dt><code>file?.txt</code></dt><dd>One character after file</dd>
+        <dt><code>log[0-9].txt</code></dt><dd>A single digit after log</dd>
+      </dl>
+    </section>
+    <section class="panel">
+      <h2>How rules work</h2>
+      <div class="panel-body">
+        <p>Move exceptions above broader rules. With automatic matching, adding an include rule excludes unmatched files.</p>
+        <p>Mixed rules use <code>--filter</code> to preserve their order. Size, age and depth apply separately.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Related tools and docs</h2>
+      <ul class="panel-list">
+        <li><a href={flagExplainer.href}>Explain a command <Icon name="arrow" /></a></li>
+        <li><a href={systemdGenerator.href}>Schedule a filtered transfer <Icon name="arrow" /></a></li>
+        <li><a href={upstream + "filtering/"}>Rclone filtering <Icon name="outside" /></a></li>
+      </ul>
+    </section>
+  </Fragment>
+</Layout>
+
+<script>
+  import "../../lib/tools/builder";
+</script>

@@ -1,0 +1,152 @@
+.tool {
+  --control: #b6c1cb;
+  --accent: #346d9e;
+  --alert: #8d4111;
+  --positive: #22653e;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  .tool { --control: #666; --accent: #70caf2; --alert: #ffba82; --positive: #84d9ac }
+}
+.tool .line, .tool .examples {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem;
+  justify-content: space-between;
+}
+.tool .line h2 { margin: 0; font-size: 1.28rem }
+.tool .field-title { font-weight: 600 }
+.tool textarea, .tool input:not([type="checkbox"]), .tool select {
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--control); border-radius: .4rem; width: 100%; min-width: 0;
+  padding: .38rem .55rem;
+}
+.tool select { padding-right: .25rem; cursor: pointer; min-height: 2.45rem }
+.tool textarea { display: block; padding: .7rem .85rem; resize: vertical; font: .93rem/1.65 var(--mono); margin-top: .5rem }
+.tool :is(textarea, input, select):focus { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent) }
+.tool .hint, #preview-count { color: var(--secondary); font-size: .9rem }
+.tool p.hint { margin: .55rem 0 0 }
+.tool .link-button { color: var(--accent); font-size: .92rem; font-weight: 600 }
+.tool .link-button:hover { text-decoration: underline }
+.tool .examples { margin: .8rem 0 1.25rem; justify-content: start; color: var(--secondary); gap: .55rem; font-size: .9rem }
+.tool .examples button:not(.link-button), .tool .secondary {
+  background: var(--bg-subtle); border: 1px solid var(--line); padding: .22rem .65rem;
+  color: var(--accent); font-weight: 600; border-radius: .4rem;
+}
+.tool .examples button:hover:not(.link-button), .tool .secondary:hover { background: var(--bg-hover); border-color: var(--accent) }
+.tool .problem, .tool .notice { color: var(--alert); font-size: .94rem }
+.tool .notice { margin: .8rem 0; padding: .65rem .85rem; border-left: 3px solid var(--orange); background: var(--bg-subtle) }
+.tool button:disabled { opacity: .4; cursor: default }
+.command-summary {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; padding: .85rem 1rem;
+  border-left: 3px solid var(--link); background: var(--bg-subtle);
+}
+.command-summary a { font: 600 .97rem/1.6 var(--mono); color: var(--accent) }
+.command-summary span { flex: 1 1 17rem; font-size: .96rem }
+#flag-count { font-size: 1.3rem }
+#flag-list li { grid-template-columns: minmax(0, 34%) 1fr; gap: .3rem 1rem }
+#flag-list .option code, #preview code { padding: 0; border: 0; background: none; font: .91rem/1.5 var(--mono); white-space: pre-wrap }
+#flag-list .option code { color: var(--accent); font-weight: 600 }
+#flag-list .option span { display: block; color: var(--secondary); font: .86rem/1.65 var(--mono) }
+
+/* Rule editor */
+#reset-rules { margin-left: auto }
+.builder-panel { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.1rem }
+#rules { list-style: none; padding: 0; margin: .85rem 0 }
+.rule { display: grid; align-items: center; grid-template-columns: 1.2rem 6.7rem 8.6rem minmax(0,1fr) auto; gap: .5rem; margin-bottom: .65rem; font-size: .94rem }
+.row-index { font-size: .87rem; color: var(--secondary); font-variant-numeric: tabular-nums }
+.rule .pattern { font-family: var(--mono) !important; height: 2.45rem }
+.row-buttons { display: flex }
+.row-buttons button { width: 2rem; height: 2.35rem; border-radius: .35rem; color: var(--secondary) }
+.row-buttons button:not(:disabled):hover { background: var(--bg-hover); color: var(--accent) }
+.row-buttons button:last-child:hover { color: var(--alert) }
+.row-buttons [data-action="up"] svg { transform: rotate(-90deg) }
+.row-buttons [data-action="down"] svg { transform: rotate(90deg) }
+.tool .rule-controls { justify-content: start; gap: 1rem }
+.tool .primary { padding: .38rem .8rem; font-size: .93rem }
+#import { margin: 1rem 0; padding: .75rem; background: var(--bg-subtle); border-radius: .4rem }
+#import p { margin: .25rem 0 .45rem }
+.settings { padding: 1rem 0; margin-top: 1rem; border-top: 1px solid var(--line); font-size: .93rem }
+.settings label { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap }
+.settings select { width: auto; min-height: 2.1rem; padding: .2rem .4rem }
+.settings input { margin: 0; accent-color: var(--accent); width: 1.05rem; height: 1.05rem }
+#limits { border-top: 1px solid var(--line); padding-top: .8rem }
+#limits summary { font-size: .93rem; font-weight: 600; color: var(--accent) }
+.limit-fields { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(6.6rem,1fr)); margin: .65rem 0 }
+.limit-fields label { font-size: .88rem; font-weight: 600 }
+.limit-fields input { margin-top: .2rem; font-weight: 400 !important }
+
+/* Output and local file preview */
+.output, .test-files { margin: 1.6rem 0 }
+.output .line { margin-bottom: .65rem }
+.switch { display: inline-flex; border: 1px solid var(--control); border-radius: .42rem }
+.switch button { font-size: .89rem; padding: .3rem .72rem; color: var(--accent); font-weight: 600 }
+.switch button:first-child { border-radius: .35rem 0 0 .35rem }
+.switch button:last-child { border-radius: 0 .35rem .35rem 0 }
+.switch button + button { border-left: 1px solid var(--control) }
+.switch button:hover { background: var(--bg-hover) }
+.switch [aria-pressed="true"], .switch [aria-pressed="true"]:hover { background: var(--accent); color: var(--bg) }
+.tool .snippet pre, .tool .snippet code { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono) }
+#file-actions .secondary { margin: .65rem 0; font-size: .93rem }
+#preview { margin-top: .75rem }
+#preview li { grid-template-columns: minmax(0, 1fr) 5rem minmax(5.5rem, auto); align-items: baseline; padding: .6rem .85rem; gap: .3rem 1rem }
+#preview strong, #preview span { font-size: .9rem }
+#preview span { color: var(--secondary) }
+#preview .excluded { color: var(--alert) }
+#preview .included { color: var(--positive) }
+.pattern-guide { margin: 0 }
+.pattern-guide dd { margin: .15rem 0 .7rem; color: var(--secondary); font-size: .92rem }
+.pattern-guide dd:last-child { margin: 0 }
+.pattern-guide code { padding: 0; border: 0; font-weight: 600 }
+
+@media (max-width: 665px), (min-width: 768px) and (max-width: 915px) {
+  .builder-panel { padding: .85rem }
+  .rule { grid-template-columns: 1fr 1.25fr auto; gap: .45rem; padding: .8rem 0; border-top: 1px solid var(--line); margin: 0 }
+  .row-index { display: none }
+  .rule .pattern { grid-column: 1/-1; grid-row: 2 }
+  .row-buttons button { width: 1.8rem }
+  .tool .examples { font-size: .85rem; gap: .4rem }
+  .tool .examples span { width: 100% }
+  #flag-list li { grid-template-columns: 1fr }
+  #flag-list .option span { display: inline; margin-left: .55rem }
+  #preview li { grid-template-columns: auto 1fr }
+  #preview code { grid-column: 1/-1 }
+  .tool textarea, .tool input:not([type="checkbox"]) { font-size: 1rem }
+  .switch button { padding: .3rem .6rem }
+  .settings label { gap: .35rem }
+}
+@media (max-width: 400px) {
+  .rule { grid-template-columns: 1fr 1.1fr }
+  .row-buttons { grid-column: 1/-1; justify-self: end }
+  .row-buttons button { width: 2.25rem; height: 1.75rem }
+  .switch button { font-size: .84rem; padding-inline: .5rem }
+}
+
+/* Transfer estimates and service files */
+.tool .input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1rem; margin-top: .9rem }
+.tool .input-grid:first-child { margin-top: 0 }
+.tool .input-grid label { min-width: 0; font-size: .94rem; font-weight: 600 }
+.tool .input-grid input:not([type="checkbox"]), .tool .input-grid select { margin-top: .3rem; height: 2.55rem; font-weight: 400 }
+.tool .unit-field { display: grid; gap: .4rem; grid-template-columns: 1fr 6rem }
+.tool .check-line { display: flex; gap: .55rem; align-items: center; margin: 1rem 0; font-size: .94rem }
+.tool .input-grid .check-line { margin: 1.65rem 0 0 }
+.tool .check-line input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent) }
+.tool #percent { display: block; padding: 0; height: 1.15rem; margin: .55rem 0; accent-color: var(--accent); cursor: pointer }
+#share { color: var(--accent) }
+.estimates { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem }
+.estimates > div { flex: 1 1 13rem; padding: .8rem 1rem; background: var(--bg-subtle); border-left: 3px solid var(--accent) }
+.estimates strong { color: var(--accent); display: block; font-size: 1.6rem; line-height: 1.45 }
+.estimates span { color: var(--secondary); font-size: .94rem }
+#rate-results h2 { font-size: 1.28rem }
+#limit-help { margin-bottom: 1rem }
+.advanced { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line) }
+.advanced summary { color: var(--accent); font-size: .95rem; font-weight: 600 }
+[data-tool-output] .secondary { display: block; margin-top: .6rem; font-size: .91rem; overflow-wrap: anywhere; max-width: 100% }
+#systemd .snippet { align-items: flex-start }
+#systemd .snippet button { margin-top: .8rem }
+#systemd .snippet pre { font-size: .85rem }
+#systemd .output h2 { font-family: var(--mono); font-size: 1.07rem }
+@media (max-width: 620px), (min-width: 768px) and (max-width: 870px) {
+  .tool .input-grid { grid-template-columns: minmax(0,1fr) }
+  .tool .input-grid .check-line { margin: .2rem 0 0 }
+  .tool .input-grid label { font-size: 1rem }
+  #systemd .snippet button { margin-top: 0 }
+}

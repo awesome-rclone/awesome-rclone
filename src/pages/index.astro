@@ -1,0 +1,37 @@
+---
+import Layout from "../Layout.astro";
+import Entries from "../components/Entries.astro";
+import Icon from "../components/Icon.astro";
+import { base, categories, deployment, entries, home, type Section } from "../lib/site";
+
+// Keep published homepage fragments working as the README grows and gains subcategories.
+const pinned: Record<string, string[]> = {
+  "automation-and-scripts": ["rclone4pi", "rhttpserve"],
+  "docker-images": ["rclone-rclone-official", "pfidr-rclone", "mumiehub-rclone-mount", "openbridge-ob-bulkstash"],
+  "utilities-and-miscellaneous": ["rclone-openapi", "rclone-config-builder", "x-cmd-pkg-rclone", "scigantic-for-vs-code"],
+};
+
+function preview(category: Section) {
+  const ids = pinned[category.slug] ?? [];
+  const first = ids.flatMap(id => category.entries.filter(entry => entry.id === id));
+  return [...new Set([...first, ...category.entries])].slice(0, 4);
+}
+---
+<Layout {...home} href={base} items={categories}>
+  <h1>Awesome Rclone</h1>
+  <p class="lead">A curated directory of {entries.length} tools and resources for <a href="https://rclone.org/">rclone</a>, from graphical clients and backup utilities to libraries and cloud integrations.</p>
+  {categories.map(category => (
+    <section class="preview" id={category.slug}>
+      {category.slug === "cloud-and-system-integrations" && <span id="deployment-and-integrations" />}
+      <div class="section-head">
+        <h2><a href={category.href}>{category.name}</a></h2>
+        <a class="all" href={category.href} aria-label={category.entries.length === 1 ? `View category ${category.name}` : `View all ${category.entries.length} entries in ${category.name}`}>
+          {category.entries.length === 1 ? "View category" : "View all " + category.entries.length} <Icon name="arrow" />
+        </a>
+      </div>
+      <p class="teaser">{category.teaser}</p>
+      <Entries entries={preview(category)} preview anchors={!category.groups.length || !!pinned[category.slug]} />
+      {category.slug === "docker-images" && <a class="deployment-link" href={deployment.href}>Browse Docker and integrations together <Icon name="arrow" /></a>}
+    </section>
+  ))}
+</Layout>
