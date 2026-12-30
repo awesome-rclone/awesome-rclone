@@ -152,6 +152,7 @@ Browse [Awesome Rclone](https://awesome-rclone.com/) or try the browser tools.
 ### Go
 
 - [FastSchema](https://github.com/fastschema/fastschema) - Uses rclone in its [Go filesystem package](https://github.com/fastschema/fastschema/blob/master/pkg/rclonefs/rclonefs.go) to store and retrieve application files.
+- [godoo-rclone](https://github.com/godoo-dev/godoo-rclone) - Go module providing an rclone backend for Odoo 18 and 19. Exposes each Odoo record as a folder with its attachments and chatter for mount, copy, sync, check and serve commands.
 - [Librclone](https://github.com/rclone/rclone/tree/master/librclone) - Official C library interface for rclone. Enables embedding rclone in other programs (C, Python via ctypes, etc.). Part of rclone core.
 
 ## Automation and Scripts
